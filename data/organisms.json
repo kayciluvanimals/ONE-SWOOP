@@ -28,7 +28,7 @@
       "id": "subject-sylvia",
       "display_name": "Sylvia",
       "species": "cat",
-      "taxon_id": "felis_catus_taxon_9685",
+      "taxon_id": "9685",
       "species_status": "recorded"
     },
     {
@@ -51,6 +51,20 @@
       "species": null,
       "taxon_id": null,
       "species_status": "needs_confirmation"
+    },
+    {
+      "id": "subject-dusti",
+      "display_name": "Dusti",
+      "species": "dog",
+      "taxon_id": "9615",
+      "species_status": "recorded"
+    },
+    {
+      "id": "subject-kayci",
+      "display_name": "Kayci",
+      "species": "human",
+      "taxon_id": "9606",
+      "species_status": "recorded"
     }
   ]
 }

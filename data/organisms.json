@@ -1,0 +1,56 @@
+{
+  "project": "ONE-SWOOP",
+  "dataset_version": "0.1.0",
+  "description": "Initial organism index. This file records project subjects only; it does not contain clinical records, genome sequences, or unverified measurements.",
+  "organisms": [
+    {
+      "id": "subject-inu",
+      "display_name": "Inu",
+      "species": "dog",
+      "taxon_id": "9615",
+      "species_status": "recorded"
+    },
+    {
+      "id": "subject-bibi",
+      "display_name": "Bibi",
+      "species": "dog",
+      "taxon_id": "9615",
+      "species_status": "recorded"
+    },
+    {
+      "id": "subject-chestnut",
+      "display_name": "Chestnut",
+      "species": "dog",
+      "taxon_id": "9615",
+      "species_status": "recorded"
+    },
+    {
+      "id": "subject-sylvia",
+      "display_name": "Sylvia",
+      "species": "cat",
+      "taxon_id": "felis_catus_taxon_9685",
+      "species_status": "recorded"
+    },
+    {
+      "id": "subject-pinkie",
+      "display_name": "Pinkie",
+      "species": null,
+      "taxon_id": null,
+      "species_status": "needs_confirmation"
+    },
+    {
+      "id": "subject-touille",
+      "display_name": "Touille",
+      "species": null,
+      "taxon_id": null,
+      "species_status": "needs_confirmation"
+    },
+    {
+      "id": "subject-nala",
+      "display_name": "Nala",
+      "species": null,
+      "taxon_id": null,
+      "species_status": "needs_confirmation"
+    }
+  ]
+}

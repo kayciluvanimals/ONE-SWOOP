@@ -1,6 +1,6 @@
 {
   "project": "ONE-SWOOP",
-  "dataset_version": "0.1.0",
+  "dataset_version": "0.1.1",
   "description": "Initial organism index. This file records project subjects only; it does not contain clinical records, genome sequences, or unverified measurements.",
   "organisms": [
     {
@@ -34,23 +34,23 @@
     {
       "id": "subject-pinkie",
       "display_name": "Pinkie",
-      "species": null,
-      "taxon_id": null,
-      "species_status": "needs_confirmation"
+      "species": "dog",
+      "taxon_id": "9615",
+      "species_status": "recorded"
     },
     {
       "id": "subject-touille",
       "display_name": "Touille",
-      "species": null,
-      "taxon_id": null,
-      "species_status": "needs_confirmation"
+      "species": "dog",
+      "taxon_id": "9615",
+      "species_status": "recorded"
     },
     {
       "id": "subject-nala",
       "display_name": "Nala",
-      "species": null,
-      "taxon_id": null,
-      "species_status": "needs_confirmation"
+      "species": "dog",
+      "taxon_id": "9615",
+      "species_status": "recorded"
     },
     {
       "id": "subject-dusti",

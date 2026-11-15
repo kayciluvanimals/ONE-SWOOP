@@ -1,0 +1,204 @@
+# ONE-SWOOP — Whole Biological Configuration
+
+## Purpose
+
+ONE-SWOOP models an organism as one connected biological system. It connects existing biological components, measured states, interactions, desired organism-level outcomes, and evidence about possible ways to change those states.
+
+The project is not limited to one target, pathway, disease, organ, or species. A protein such as 15-PGDH, an inhibitor such as MF-300, or a candidate compound such as S9898790 is one node in the larger system—not the system itself.
+
+This is a computational research and evidence-mapping project. A map entry is not proof that a proposed intervention works, is safe, or can be implemented throughout an existing organism. Whole-organism rewriting is the long-range research question; the model must distinguish established biology, measured data, computational predictions, hypotheses, and unknowns.
+
+## Core model
+
+Represent the organism as a connected, time-dependent system:
+
+Organism(t) = {genetic, regulatory, epigenetic, RNA, protein, cellular, tissue, organ, physiological, morphological, environmental states}
+
+The layers are connected, not a one-way ladder. Feedback, context, cell identity, developmental history, age, tissue location, and time can change the effect of an intervention.
+
+### Biological layers to map
+
+1. **Genome** — reference assembly, individual variants, structural variation, copy number, mitochondrial genome, sequence provenance.
+2. **Regulatory DNA and chromatin** — promoters, enhancers, silencers, transcription-factor binding, chromatin accessibility, 3D genome contacts.
+3. **Epigenetic state** — DNA methylation, histone marks, chromatin-associated regulators and cell-specific epigenetic profiles.
+4. **RNA** — transcripts, isoforms, non-coding RNA, expression level, splicing and RNA regulation.
+5. **Proteins and complexes** — abundance, isoforms, localization, activity, post-translational modifications, binding partners and complex membership.
+6. **Metabolites and molecular signals** — substrates, products, lipids, cytokines, hormones, signaling mediators and metabolic flux.
+7. **Cells** — cell types, cell states, lineage, spatial location, proliferation, senescence, death, stress responses and cell-cell communication.
+8. **Tissues and organs** — composition, extracellular matrix, mechanics, vascularization, innervation, architecture and function.
+9. **Whole-organism physiology** — integrated organ function, immune activity, endocrine state, mobility, sensory function, energy balance and homeostasis.
+10. **Morphology and phenotype** — measurable form, dimensions, material properties, visible traits, functional capacities and changes over time.
+11. **Repair, regeneration and maintenance** — wound response, inflammation resolution, matrix remodeling, stem/progenitor activity, tissue replacement and long-term maintenance.
+12. **Environment and exposures** — nutrition, medications, activity, surroundings, infections, stressors and other measured context that can affect biological state.
+
+## Data model
+
+Every record should use stable identifiers and explicit provenance. Do not merge records merely because names look similar.
+
+### Entity types
+
+- organism
+- species
+- sample
+- tissue
+- cell_type
+- cell_state
+- gene
+- genomic_region
+- variant
+- transcript
+- protein
+- protein_complex
+- metabolite
+- pathway
+- molecular_process
+- phenotype
+- measurement
+- intervention
+- desired_state
+- publication
+- dataset
+- assay
+- model
+
+### Relationship types
+
+- expresses
+- transcribed_from
+- translated_from
+- regulates
+- binds
+- interacts_with
+- catalyzes
+- participates_in
+- located_in
+- part_of
+- communicates_with
+- increases
+- decreases
+- inhibits
+- activates
+- associated_with
+- measured_in
+- changes_over_time
+- supports
+- contradicts
+- predicted_by
+- proposed_to_change
+
+Each relationship must record direction where meaningful, biological context, source, evidence level, and uncertainty. Association must never silently become causation.
+
+### Required record fields
+
+Each biological record should support:
+
+- id: stable project identifier
+- entity_type
+- label
+- species_taxon_id: NCBI Taxonomy identifier when known
+- organism_id: individual organism when applicable
+- tissue_or_cell_context
+- state_or_value
+- unit: for quantitative values
+- timepoint
+- method_or_assay
+- source_id: publication, dataset, or original observation
+- evidence_status
+- confidence_or_uncertainty
+- notes
+- created_at and updated_at
+
+Unknown values remain explicitly unknown. Never fill gaps with guessed species, measurements, gene effects, or clinical history.
+
+## Evidence and status vocabulary
+
+Use these labels consistently:
+
+- **Observed** — directly measured or documented in the named sample or organism.
+- **Replicated** — independently measured in more than one appropriate dataset or experiment.
+- **Established** — supported by convergent evidence in the stated biological context.
+- **Predicted** — generated by a computational model and not yet directly confirmed.
+- **Hypothesis** — a testable proposed explanation or connection.
+- **Proposed intervention** — a suggested change, not evidence of effectiveness.
+- **Contradicted** — evidence conflicts with the claim in the stated context.
+- **Unknown** — information is not currently available.
+- **Not comparable** — methods, tissues, species, conditions, or units prevent a valid direct comparison.
+
+Evidence is context-specific. A human result is not automatically a dog or cat result. A result in a cell line is not automatically a result in an intact tissue or whole organism.
+
+## Desired-state and rewrite model
+
+The project should let a user specify an outcome independently of a proposed molecular target.
+
+A desired-state record should define:
+
+- the organism and species;
+- the anatomical location or whole-organism scope;
+- the measurable phenotype or function;
+- the target range or qualitative state;
+- the time horizon and persistence requirement;
+- constraints such as preserving other functions;
+- the measurements that would verify the outcome.
+
+Then map candidate causal routes from existing biological components to that desired state. Compare routes across genome sequence, gene regulation, epigenetic control, RNA, proteins, cell states, tissue organization, and systemic physiology.
+
+A proposed rewrite must be represented as a chain:
+
+**desired state → causal model → candidate biological changes → delivery / implementation concept → measured verification → longitudinal monitoring**
+
+The model must identify where the causal chain is evidenced and where it is still uncertain. A computationally connected map does not itself perform biological rewriting.
+
+## Whole-organism change: important design requirements
+
+- Track which cells and tissues contain each relevant molecular component.
+- Distinguish changes to DNA sequence from changes to gene expression, epigenetic state, RNA, protein activity, or cell state.
+- Track mosaicism: not every cell in an existing organism necessarily has the same genome or molecular state.
+- Track delivery, distribution, persistence, reversibility, immune response, off-target effects, and tissue-specific consequences as separate evidence questions.
+- Model feedback and compensatory responses; changing one node may cause changes elsewhere.
+- Include species-specific references and evidence. Do not assume a human mechanism transfers unchanged to dogs or cats.
+- Include baseline and follow-up measurements so outcomes can be compared over time.
+- Do not treat a desired outcome as achieved until it is measured.
+
+## Initial organism index
+
+These are project subjects, not pre-populated biological datasets. Species, samples, and measurements must be confirmed and added from actual records.
+
+| Organism ID | Display name | Species status |
+|---|---|---|
+| subject-inu | Inu | Dog |
+| subject-bibi | Bibi | Dog |
+| subject-chestnut | Chestnut | Dog |
+| subject-sylvia | Sylvia | Cat |
+| subject-pinkie | Pinkie | To confirm |
+| subject-touille | Touille | To confirm |
+| subject-nala | Nala | To confirm |
+
+## First implementation sequence
+
+1. Create the entity and relationship registry described above.
+2. Create species-specific reference layers for dog (*Canis lupus familiaris*) and cat (*Felis catus*), keeping their records separate.
+3. Add organism records and link only verified samples and observations.
+4. Build a molecular-to-cell-to-tissue-to-organ-to-phenotype graph with provenance on every edge.
+5. Add desired-state records and candidate intervention paths, including existing targets such as 15-PGDH as individual components.
+6. Add cross-species comparison only where orthology, sequence, assay, tissue, and experimental context are recorded.
+7. Connect the graph data to the existing cosmic map.html interface and add filters for organism, tissue, biological layer, evidence status, and timepoint.
+
+## Initial dog and cat reference sources
+
+Use stable, versioned references and preserve accessions in the data:
+
+- NCBI Gene and NCBI Genome — gene records, genome assemblies and annotation.
+- Ensembl — species-specific genome and gene annotation, orthology and comparative genomics.
+- UniProt — protein sequences, function, domains and reviewed annotations.
+- Reactome — curated biological pathways, with species context recorded.
+- Gene Ontology — molecular function, biological process and cellular component annotations.
+- Expression Atlas and relevant single-cell / spatial atlases — expression by tissue and cell type.
+- PubMed and primary datasets — experimental evidence and methods.
+
+Do not copy a database assertion into the project without recording its source, version, species, and context.
+
+## Definition of a useful first release
+
+The first release is successful when a user can select one organism, open any biological layer, follow its connections across layers, inspect the evidence and uncertainty for each connection, compare a measured baseline with a desired state, and see which proposed changes have direct evidence versus unresolved links.
+
+The first release is a connected, auditable biological map—not a claim that whole-organism rewriting has already been achieved.

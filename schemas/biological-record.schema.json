@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kayciluvanimals/ONE-SWOOP/blob/main/schemas/biological-record.schema.json",
+  "title": "ONE-SWOOP Biological Record",
+  "type": "object",
+  "required": [
+    "id",
+    "entity_type",
+    "label",
+    "evidence_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "entity_type": {
+      "enum": [
+        "organism",
+        "species",
+        "sample",
+        "tissue",
+        "cell_type",
+        "cell_state",
+        "gene",
+        "genomic_region",
+        "variant",
+        "transcript",
+        "protein",
+        "protein_complex",
+        "metabolite",
+        "pathway",
+        "molecular_process",
+        "phenotype",
+        "measurement",
+        "intervention",
+        "desired_state",
+        "publication",
+        "dataset",
+        "assay",
+        "model"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "species_taxon_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "organism_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tissue_or_cell_context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state_or_value": {},
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timepoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "method_or_assay": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_status": {
+      "enum": [
+        "observed",
+        "replicated",
+        "established",
+        "predicted",
+        "hypothesis",
+        "proposed_intervention",
+        "contradicted",
+        "unknown",
+        "not_comparable"
+      ]
+    },
+    "confidence_or_uncertainty": {
+      "type": [
+        "string",
+        "number",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

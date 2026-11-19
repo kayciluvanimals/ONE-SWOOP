@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>ONE-SWOOP — Constellation Atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#070a17;--panel:#10172c;--line:#273452;--text:#f3f4ff;--muted:#aab5d2;--violet:#c4a8ff;--cyan:#8cecff;--pink:#ffacd9;--gold:#ffe1a2;--mint:#a4f0d0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 48% 40%,#1a2144 0,transparent 52%),radial-gradient(ellipse at 90% 90%,#18233b 0,transparent 38%),#070a17}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1500px;margin:auto;padding:26px clamp(14px,3vw,42px) 44px}.head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid #ffffff18;padding-bottom:20px}.brand{display:flex;align-items:center;gap:14px}.sigil{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 3%,#d8c7ff 8%,#8973d7 28%,#27325f 68%,#0a1028 100%);box-shadow:0 0 35px #a88cff66}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(20px,3vw,30px);letter-spacing:.16em;margin:0;font-weight:750}.sub{font-size:12px;color:var(--muted);margin:5px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn,.filter{border:1px solid #9daedb35;background:#151d37;color:#e8ecff;border-radius:999px;padding:9px 13px;font-size:12px}.btn:hover,.filter:hover,.filter.active{border-color:#b9a4ff99;background:#29294d}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;padding:22px 0 14px;flex-wrap:wrap}.intro h2{font-size:18px;margin:0 0 6px}.intro p{margin:0;color:var(--muted);font-size:12px;max-width:720px;line-height:1.65}.filters{display:flex;gap:7px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}.sky{position:relative;border:1px solid #a9baff24;border-radius:24px;overflow:hidden;min-height:570px;background:radial-gradient(ellipse at 50% 45%,#33366a38,transparent 55%),linear-gradient(145deg,#0a1025,#0b1021 70%,#0b1424);box-shadow:0 24px 70px #0006}.sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 9% 17%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 21% 73%,#a8c9ff 50%,transparent 100%),radial-gradient(2px 2px at 38% 31%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 57% 14%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 72% 62%,#c5aaff 50%,transparent 100%),radial-gradient(2px 2px at 91% 39%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 82% 88%,#81eaff 50%,transparent 100%);background-size:310px 270px;opacity:.55;pointer-events:none}.sky-label{position:absolute;top:18px;left:20px;z-index:2;font-size:10px;letter-spacing:.18em;color:#aab8dd;text-transform:uppercase}.sky-label strong{display:block;font-size:16px;letter-spacing:.04em;color:#fff;text-transform:none;margin-top:6px}.atlas-svg{position:relative;z-index:1;width:100%;height:100%;min-height:570px;display:block}.constellation-line{fill:none;stroke:#aebcff55;stroke-width:1.35;stroke-dasharray:3 7}.soft-line{fill:none;stroke:#91dfff25;stroke-width:1}.star{cursor:pointer;outline:none}.star .halo{fill:currentColor;opacity:.13;filter:blur(5px)}.star .core{fill:currentColor;stroke:#fff9;stroke-width:1.4}.star .ring{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}.star text{fill:#f3f4ff;font-size:13px;font-weight:600;paint-order:stroke;stroke:#080d20;stroke-width:4px;stroke-linejoin:round}.star .tiny{font-size:10px;fill:#b9c5e4;font-weight:400}.star:hover .halo,.star.selected .halo{opacity:.38}.star.selected .ring{stroke:#fff;stroke-width:2;opacity:1}.star.filtered{opacity:.12;pointer-events:none}.panel{border:1px solid #a9baff24;border-radius:24px;background:#0e162bea;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:570px}.panel-top{display:flex;justify-content:space-between;align-items:center}.panel h3{margin:4px 0 0;font-size:20px}.kind{color:var(--cyan);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.desc{font-size:12px;line-height:1.65;color:#bac5e1;margin:0}.detail-card{border:1px solid #aab8e526;background:linear-gradient(145deg,#28284b66,#111a32aa);border-radius:16px;padding:15px}.meta{font-size:11px;color:#98a8cf;line-height:1.7}.divider{height:1px;background:#aab8e51e}.panel label{font-size:10px;color:#aebce0;letter-spacing:.15em;text-transform:uppercase}.textarea{width:100%;min-height:120px;resize:vertical;border:1px solid #aab8e533;background:#080f22;color:#f3f4ff;border-radius:13px;padding:12px;font-size:12px;line-height:1.55;outline:none}.textarea:focus{border-color:#8cecff99}.hint{font-size:10px;color:#8594b9;line-height:1.6}.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:15px 2px;color:#8592b4;font-size:10px}.footer a{color:#9beaff;text-decoration:none}.footer a:hover{text-decoration:underline}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#142440;border:1px solid #8cecff66;color:#effaff;border-radius:99px;padding:10px 15px;font-size:12px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.panel{min-height:0}.sky,.atlas-svg{min-height:480px}}@media(max-width:600px){.shell{padding:16px 10px 30px}.sky,.atlas-svg{min-height:410px}.star text{font-size:11px}.star .tiny{font-size:9px}.intro{padding-top:16px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="head">
+ <div class="brand"><div class="sigil" aria-hidden="true"></div><div><div class="eyebrow">ONE-SWOOP · visual index</div><h1>CONSTELLATION ATLAS</h1><p class="sub">A sky of named subjects and connections ✦</p></div></div>
+ <div class="actions"><a class="btn" href="cosmic%20map.html" style="text-decoration:none">Open original map ↗</a><button class="btn" id="exportNotes">Export notes ↓</button></div>
+</header>
+<section class="intro">
+ <div><h2>Choose a star. Open its record.</h2><p>This is a visual atlas, not a coordinate map. Star positions, spacing, and constellation lines are illustrative layout choices only; they do not represent physical location, biological distance, rank, or measured connections. The names come from the ONE-SWOOP organism index.</p></div>
+ <nav class="filters" aria-label="Filter by species"><button class="filter active" data-filter="all">All stars</button><button class="filter" data-filter="dog">Dogs</button><button class="filter" data-filter="cat">Cat</button><button class="filter" data-filter="human">Human</button></nav>
+</section>
+<div class="layout">
+<section class="sky" aria-label="Constellation atlas">
+ <div class="sky-label">Atlas plate 01<strong>All subjects · one field</strong></div>
+ <svg class="atlas-svg" viewBox="0 0 1000 700" role="img" aria-label="Illustrative constellation layout of nine named subjects">
+  <defs><radialGradient id="nebula"><stop stop-color="#a18bff" stop-opacity=".18"/><stop offset="1" stop-color="#a18bff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="500" cy="350" rx="360" ry="270" fill="url(#nebula)"/>
+  <g class="constellation-line">
+   <path d="M180 205 L310 130 L440 220 L565 145 L700 220 L835 150"/>
+   <path d="M180 205 L260 390 L420 490 L565 145"/>
+   <path d="M700 220 L780 410 L650 555 L420 490"/>
+   <path d="M310 130 L420 490 L835 150"/>
+   <path d="M260 390 L180 205 L700 220"/>
+  </g>
+  <g class="soft-line"><path d="M180 205 Q500 20 835 150"/><path d="M260 390 Q500 650 780 410"/><path d="M310 130 Q510 350 650 555"/></g>
+  <g class="star" data-id="subject-inu" tabindex="0" role="button" aria-label="Inu, dog" transform="translate(180 205)" style="color:#ffb4dc"><circle class="halo" r="31"/><circle class="ring" r="21"/><circle class="core" r="8"/><text x="0" y="-31" text-anchor="middle">Inu</text><text class="tiny" x="0" y="43" text-anchor="middle">DOG</text></g>
+  <g class="star" data-id="subject-bibi" tabindex="0" role="button" aria-label="Bibi, dog" transform="translate(310 130)" style="color:#a9d9ff"><circle class="halo" r="25"/><circle class="ring" r="17"/><circle class="core" r="6.5"/><text x="0" y="-25" text-anchor="middle">Bibi</text><text class="tiny" x="0" y="36" text-anchor="middle">DOG</text></g>
+  <g class="star" data-id="subject-chestnut" tabindex="0" role="button" aria-label="Chestnut, dog" transform="translate(440 220)" style="color:#ffd38e"><circle class="halo" r="32"/><circle class="ring" r="22"/><circle class="core" r="8.5"/><text x="0" y="-32" text-anchor="middle">Chestnut</text><text class="tiny" x="0" y="44" text-anchor="middle">DOG</text></g>
+  <g class="star" data-id="subject-sylvia" tabindex="0" role="button" aria-label="Sylvia, cat" transform="translate(565 145)" style="color:#c6aaff"><circle class="halo" r="31"/><circle class="ring" r="21"/><circle class="core" r="8"/><text x="0" y="-31" text-anchor="middle">Sylvia</text><text class="tiny" x="0" y="43" text-anchor="middle">CAT</text></g>
+  <g class="star" data-id="subject-pinkie" tabindex="0" role="button" aria-label="Pinkie, dog" transform="translate(700 220)" style="color:#a5f0d2"><circle class="halo" r="26"/><circle class="ring" r="18"/><circle class="core" r="7"/><text x="0" y="-27" text-anchor="middle">Pinkie</text><text class="tiny" x="0" y="38" text-anchor="middle">DOG</text></g>
+  <g class="star" data-id="subject-touille" tabindex="0" role="button" aria-label="Touille, dog" transform="translate(835 150)" style="color:#8cecff"><circle class="halo" r="27"/><circle class="ring" r="18"/><circle class="core" r="7"/><text x="0" y="-27" text-anchor="middle">Touille</text><text class="tiny" x="0" y="38" text-anchor="middle">DOG</text></g>
+  <g class="star" data-id="subject-nala" tabindex="0" role="button" aria-label="Nala, dog" transform="translate(780 410)" style="color:#ffb4dc"><circle class="halo" r="27"/><circle class="ring" r="18"/><circle class="core" r="7"/><text x="0" y="-27" text-anchor="middle">Nala</text><text class="tiny" x="0" y="38" text-anchor="middle">DOG</text></g>
+  <g class="star" data-id="subject-dusti" tabindex="0" role="button" aria-label="Dusti, dog" transform="translate(650 555)" style="color:#a9d9ff"><circle class="halo" r="29"/><circle class="ring" r="20"/><circle class="core" r="8"/><text x="0" y="-30" text-anchor="middle">Dusti</text><text class="tiny" x="0" y="42" text-anchor="middle">DOG</text></g>
+  <g class="star" data-id="subject-kayci" tabindex="0" role="button" aria-label="Kayci, human" transform="translate(420 490)" style="color:#e5d2ff"><circle class="halo" r="34"/><circle class="ring" r="24"/><circle class="core" r="9"/><text x="0" y="-35" text-anchor="middle">Kayci</text><text class="tiny" x="0" y="47" text-anchor="middle">HUMAN</text></g>
+  <g fill="#dce6ff" opacity=".7"><circle cx="95" cy="330" r="1.5"/><circle cx="365" cy="340" r="1.4"/><circle cx="520" cy="80" r="1.2"/><circle cx="910" cy="315" r="1.5"/><circle cx="900" cy="570" r="1.2"/><circle cx="300" cy="590" r="1.2"/><circle cx="100" cy="555" r="1.1"/><circle cx="550" cy="640" r="1.5"/></g>
+ </svg>
+</section>
+<aside class="panel">
+ <div class="panel-top"><div><div class="kind" id="species">ATLAS GUIDE</div><h3 id="selectedName">Welcome, star-gazer ✦</h3></div><span class="eyebrow" id="indexCount">09 STARS</span></div>
+ <div class="detail-card"><p class="desc" id="description">Select any named star in the atlas. This panel will show its recorded name and species.</p><div class="divider" style="margin:13px 0"></div><div class="meta" id="recordMeta">Source: data/organisms.json<br>Record type: initial organism index</div></div>
+ <label for="workNotes">Your work notes</label>
+ <textarea class="textarea" id="workNotes" placeholder="What did you change? What did you check? What should happen next? These notes stay in this browser until you export them."></textarea>
+ <div class="hint" id="noteStatus">Notes are saved locally in this browser only. They do not edit GitHub files or the organism index.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="saveNote">Save notes</button><button class="btn" id="clearNote">Clear this note</button></div>
+ <div class="divider"></div>
+ <div class="hint">To edit the actual organism records, open <strong>data/organisms.json</strong> in the repository. GitHub commits provide a dated history of file changes. The atlas itself is a visual index; its star positions are not stored as organism data.</div>
+</aside>
+</div>
+<footer class="footer"><span>ONE-SWOOP · Constellation Atlas · visual index only</span><span><a href="data/organisms.json">Open organism index</a> · <a href="cosmic%20map.html">Original interactive map</a> · <a href="README.md">Project notes</a></span></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+ const subjects=[
+  {id:"subject-inu",name:"Inu",species:"dog",taxon:"9615"},
+  {id:"subject-bibi",name:"Bibi",species:"dog",taxon:"9615"},
+  {id:"subject-chestnut",name:"Chestnut",species:"dog",taxon:"9615"},
+  {id:"subject-sylvia",name:"Sylvia",species:"cat",taxon:"9685"},
+  {id:"subject-pinkie",name:"Pinkie",species:"dog",taxon:"9615"},
+  {id:"subject-touille",name:"Touille",species:"dog",taxon:"9615"},
+  {id:"subject-nala",name:"Nala",species:"dog",taxon:"9615"},
+  {id:"subject-dusti",name:"Dusti",species:"dog",taxon:"9615"},
+  {id:"subject-kayci",name:"Kayci",species:"human",taxon:"9606"}
+ ];
+ const $=id=>document.getElementById(id), key="one-swoop-atlas-notes-v1";
+ let current=null,timer=null;
+ function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+ function select(id){const s=subjects.find(x=>x.id===id);if(!s)return;current=id;document.querySelectorAll(".star").forEach(el=>el.classList.toggle("selected",el.dataset.id===id));$("selectedName").textContent=s.name;$("species").textContent=s.species.toUpperCase();$("description").textContent=s.name+" is listed in the initial ONE-SWOOP organism index as a "+s.species+"."; $("recordMeta").innerHTML="Record ID: "+s.id+"<br>Taxon ID: "+s.taxon+"<br>Source: data/organisms.json<br>Species status: recorded";$("workNotes").value=localStorage.getItem(key+":"+id)||"";$("noteStatus").textContent="Notes for "+s.name+" are saved in this browser only."}
+ document.querySelectorAll(".star").forEach(el=>{el.addEventListener("click",()=>select(el.dataset.id));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(el.dataset.id)}})});
+ document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));const f=btn.dataset.filter;document.querySelectorAll(".star").forEach(el=>{const s=subjects.find(x=>x.id===el.dataset.id);el.classList.toggle("filtered",f!=="all"&&s.species!==f)})}));
+ $("saveNote").addEventListener("click",()=>{if(!current){toast("Choose a star first.");return}localStorage.setItem(key+":"+current,$("workNotes").value);$("noteStatus").textContent="Saved locally for "+subjects.find(x=>x.id===current).name+".";toast("Notes saved in this browser ✦")});
+ $("clearNote").addEventListener("click",()=>{if(!current){toast("Choose a star first.");return}localStorage.removeItem(key+":"+current);$("workNotes").value="";$("noteStatus").textContent="Local note cleared for "+subjects.find(x=>x.id===current).name+".";toast("This local note was cleared.")});
+ $("exportNotes").addEventListener("click",()=>{const out={project:"ONE-SWOOP",exported_at:new Date().toISOString(),note_storage:"browser-local notes; not part of organism records",notes:subjects.map(s=>({id:s.id,name:s.name,note:localStorage.getItem(key+":"+s.id)||""})).filter(x=>x.note)};const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="one-swoop-atlas-notes.json";a.click();URL.revokeObjectURL(url);toast("Notes exported.")});
+ $("indexCount").textContent=String(subjects.length).padStart(2,"0")+" STARS";
+})();
+</script>
+</body>
+</html>

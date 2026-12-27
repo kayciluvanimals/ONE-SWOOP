@@ -143,3 +143,14 @@ It does **not** yet implement a scientific multi-modal image-analysis pipeline, 
 ## Implementation rule
 
 Do not shrink the intended scope to what happens to be coded today. Keep the full capability map visible, then build working pieces with explicit inputs, outputs, models, evidence, tests and dependencies. A capability's presence in this map means it is included as a target for analysis and development—not that the physical capability is already achieved.
+
+
+## COOKAKA 4000 — universal Analyzer scope and sensing rule
+
+The universal Analyzer is an open-ended intelligence and action field, not a health-tech or medical-scanner page. Every subject expands into its connected universe of properties, states, scales, mathematics, physical laws, structures, signals, processes, models, representations, interactions and possible operations. Physics, mathematics, chemistry, materials, biology, engineering, computation, Earth systems, astronomy, language, art and spatial worlds are connected entry points, not separate silos or a finite list.
+
+**Non-harmful sensing is a hard design rule.** The non-harmful acquisition path excludes ionizing radiation, including X-ray radiography, fluoroscopy, CT, micro-CT, PET, SPECT and related ionizing acquisition. Do not select these as supposedly harmless ways to examine a living being or protected subject. Non-ionizing does not automatically mean harmless: optical exposure, ultrasound, photoacoustic excitation, RF energy, strong magnetic fields, contact pressure and chemical probes each require subject-specific exposure, alteration and safety assessment. If a suitable non-harmful method is unavailable, use existing observations or computational models and clearly state the limitation.
+
+Potential non-ionizing/non-destructive families include passive visible/IR/thermal observation, carefully limited optical imaging and spectroscopy, OCT, passive acoustic and vibration sensing, suitably limited ultrasound, carefully controlled photoacoustics, passive magnetometry, RF/radar and other remote sensing, structured light, photogrammetry, depth sensing and computational inference from existing data. Every method must retain acquisition conditions, units, calibration, resolution, uncertainty, provenance and potential subject effects.
+
+See the complete [COOKAKA 4000 Universal Analyzer specification](COOKAKA-4000-UNIVERSAL-ANALYZER.md) for the connected subject universe, mathematics, physics, sensing policy, visual representations, analysis pipeline, action boundaries and implementation-status rules.

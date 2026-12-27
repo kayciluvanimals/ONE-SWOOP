@@ -5,6 +5,7 @@ One connected creation environment for analyzing, designing, modeling, making, a
 **Open the workspace:** [Creation Field](index.html)  
 **Open the original network map:** [Cosmic Map](cosmic%20map.html)  
 **Open the organism atlas:** [Constellation Atlas](constellation%20atlas.html)
+**Connected system details:** [Module and data design](docs/CONNECTED-CREATION-SYSTEM.md)
 
 ## Connected modules
 

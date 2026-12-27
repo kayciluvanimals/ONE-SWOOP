@@ -7,13 +7,13 @@ One connected creation environment for analyzing, designing, modeling, making, a
 **Open the organism atlas:** [Constellation Atlas](constellation%20atlas.html)
 **Connected system details:** [Module and data design](docs/CONNECTED-CREATION-SYSTEM.md)
 **Full EISIAU capability map:** [All intended capability areas](docs/EISIAU-CAPABILITY-MAP.md)  
-**COOKAKA 4000 — Universal Analyzer:** [Open-ended subject connectome, mathematics, physics, intelligence and non-harmful sensing](docs/COOKAKA-4000-UNIVERSAL-ANALYZER.md)  
+**COOKAKA 4000 — Immaculate All-Axes Connectome:** [The universal Analyzer: every subject, every axis, all connections, no harm/no degradation/no ionizing sensing](docs/COOKAKA-4000-UNIVERSAL-ANALYZER.md)  
 **Universal Everything Analyzer reference:** [Imaging, sensing, mathematics and computational intelligence](docs/UNIVERSAL-EVERYTHING-ANALYZER.md)
 **Full-scope build roadmap:** [Scope-preserving development roadmap](docs/FULL-SCOPE-BUILD-ROADMAP.md)
 
 ## Connected modules
 
-- **Everything Analyzer** — general-purpose entity, property, observation, and connection map. It is not restricted to a research topic or a fixed catalog.
+- **COOKAKA 4000** — the immaculate all-axes Analyzer/connectome for any subject. Everything is connected; no harm, no degradation, no destructive acquisition, no ionizing sensing and no BS. Observe → reconstruct → understand → calculate → configure → observe again. It is not a separate research project or a fixed catalog.
 - **Material Maker** — composition workbench, target-property notes, structure and processing concepts, and candidate records.
 - **COOKAKA 4000 / Universal Everything Analyzer / BodyScanatron 4000** — one universal intelligence and action field for any subject, spanning sensing, signals, measurements, mathematics, physics, materials, biology, environments and nonliving systems. Biological/health analysis is one connected application, not a separate analyzer. Non-harmful sensing excludes ionizing acquisition and requires subject-specific checks for all active methods.
 - **LifePrint** — connected living-system concepts across molecular, cellular, tissue, organ, whole-system, morphology, repair, and regeneration scales.

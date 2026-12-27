@@ -43,26 +43,21 @@ Explore and design materials for many uses, including:
 
 Portal, vehicle, environment and imaging applications should be expressible as target requirements. The Material Maker can compare candidate material properties and manufacturing routes. It cannot by itself create exotic matter, a traversable wormhole, or a functioning portal.
 
-## 3. Multi-imaging and BodyScanatron 4000
+## 3. Universal Everything Analyzer: all imaging, sensing, mathematics and computation
 
-The intended imaging and sensing system is broader than one scanner or one anatomical view. Explore combinations and registration of:
-- photoacoustic imaging, including water-bath configurations;
-- ultrasound and acoustic imaging;
-- MRI and CT;
-- optical imaging, microscopy and spectroscopy;
-- thermal imaging and electrical impedance;
-- other validated imaging, sensing and measurement methods as they become available.
+The Analyzer is the shared intelligence and measurement field for the entire project—not a health-only module or a scanner catalogue. It connects living and nonliving systems, materials, devices, machines, environments, fields, space, observations, equations, models and designs through one universal entity/asset/measurement graph.
 
-Analyze and connect:
-- anatomy, geometry, morphology and tissue boundaries;
-- cellular and molecular information where the method supports it;
-- material composition and physical properties;
-- temporal changes, motion, function and response;
-- uncertainty, resolution, calibration, artifacts, coverage and modality-specific limits.
+Its acquisition field includes ionizing imaging (radiography, fluoroscopy, mammography, CT, cone-beam CT, micro-CT, DXA, PET, SPECT and gamma imaging); non-ionizing magnetic and radiofrequency methods (MRI, fMRI, diffusion MRI, MR spectroscopy and magnetic sensing); acoustic methods (ultrasound, Doppler, elastography, acoustic microscopy and photoacoustic imaging including water-bath configurations); optical methods (microscopy, fluorescence, confocal, multiphoton, light-sheet, OCT, endoscopy, thermal/IR, hyperspectral, Raman and FTIR); electrical and electromagnetic methods (EIT, impedance spectroscopy, EEG, ECG, EMG, MEG, magnetometry, radar and RF sensing); mechanical, thermal, chemical and environmental sensors; and material/analytical methods such as diffraction, scattering, mass spectrometry, chromatography and calorimetry.
 
-A multimodal system must preserve each modality's acquisition settings, calibration, coordinate system, sample context and uncertainty. Combining images does not automatically create information that no modality measured.
+**Radiation distinction is explicit:** CT uses X-rays and is ionizing. Projection radiography, fluoroscopy, mammography, DXA, PET and SPECT also involve ionizing radiation. MRI, ultrasound, optical imaging, thermal imaging and EIT are non-ionizing modalities; device-specific RF, optical and acoustic exposure still has its own limits. Photoacoustic imaging uses optical excitation and acoustic detection, so both parts of the system are described separately. Electron microscopy uses electron beams and has distinct sample/instrument constraints.
 
-## 4. Health, Biology, Regeneration and Morphology
+The Analyzer's mathematical and computational field includes linear algebra, eigenvalues/eigenvectors, eigensystems, SVD and matrix decompositions; tensor algebra/calculus; differential geometry, Riemannian geometry, metric tensors, geodesics, Riemann curvature, Ricci curvature and scalar curvature; Fourier/wavelet and signal analysis; ODE/PDE and dynamical systems; inverse problems and image reconstruction; Bayesian inference, statistics, uncertainty and sensitivity; optimization; FEM/FVM/FDM/FDTD; Monte Carlo; continuum mechanics, thermodynamics, electromagnetism, acoustics, optics, quantum models, general relativity, scalar fields, stress-energy, redshift, causal structure and higher-dimensional/5D models.
+
+Outputs include inspectable 2D/3D plots, images, volumes, tomographic slices, segmentation overlays, point clouds, vector fields, eigenmodes, curvature maps, stress/strain/thermal/flow fields, spectrograms, phase portraits, uncertainty maps and synchronized comparisons. Every result links to source data, units, coordinates, calibration, equations, algorithm/version, assumptions, uncertainty and whether it is measured, extracted, calculated, estimated, simulated, predicted or hypothesized.
+
+The full modality and mathematics catalogue is maintained in [Universal Everything Analyzer](UNIVERSAL-EVERYTHING-ANALYZER.md). A catalogue entry is a map of scope, not a claim that a scanner, AI model or validated solver is already connected.
+
+## 4. Biology, Regeneration and Morphology (one application within the Analyzer)
 
 Connect biological information across:
 - genome, regulatory DNA, epigenetics, RNA, proteins, complexes and metabolites;
@@ -136,8 +131,9 @@ The current homepage is a first local-first software layer:
 - universal entity registry and a basic connection visualization;
 - general entity search and manual connection entry;
 - material candidate notes and composition totals;
-- imaging modality catalogue and manual observation records;
-- biological-system entry points;
+- universal Analyzer catalogue covering imaging, sensing, mathematics and computation;
+- manual measurement/analysis records with method, quantity, value, units and status;
+- biological-system entry points within the same Analyzer;
 - basic arithmetic and model notes;
 - fabrication-plan notes;
 - JSON import and export.

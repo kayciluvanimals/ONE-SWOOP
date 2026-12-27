@@ -6,6 +6,7 @@ One connected creation environment for analyzing, designing, modeling, making, a
 **Open the original network map:** [Cosmic Map](cosmic%20map.html)  
 **Open the organism atlas:** [Constellation Atlas](constellation%20atlas.html)
 **Connected system details:** [Module and data design](docs/CONNECTED-CREATION-SYSTEM.md)
+**Full EISIAU capability map:** [All intended capability areas](docs/EISIAU-CAPABILITY-MAP.md)
 
 ## Connected modules
 

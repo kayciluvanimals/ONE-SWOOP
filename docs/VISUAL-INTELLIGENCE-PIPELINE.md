@@ -57,18 +57,21 @@ Every result should be labeled as user-entered, directly measured, machine-extra
 ## Current implementation
 
 The Visual Creation Studio currently includes:
-- A browser-based touch/mouse sketch canvas.
-- Brush color and size, eraser, undo, clear, and PNG export.
-- Image-reference upload and preview.
-- Saved visual creation records linked to the shared entity map.
-- Local browser persistence and the existing JSON workspace export/import.
+- A browser-based touch/mouse sketch canvas with pen, line, arrow, rectangle, ellipse, brush color/size, eraser, undo, clear, and PNG export.
+- Image-reference upload with an interactive inspector: zoom, pan, rotate, flip, image pins, attached notes, and original-file download.
+- Video playback with current-frame capture into a linked visual record.
+- Interactive orbit/zoom viewing for OBJ, STL, and PLY meshes, plus GLB/glTF viewing.
+- PDF/SVG viewing, audio/video playback, CSV/TSV table previews, and JSON inspection.
+- Saved visual records linked to the shared entity map; video frame captures retain a link to their source artifact.
+- Original uploaded binary files stored in IndexedDB in the current browser, alongside workspace metadata and JSON export/import.
 
 Not yet connected:
-- Automated vision-language interpretation or object/part detection.
-- Segmentation, OCR, depth estimation, or multi-view 3D reconstruction.
-- Editable 3D/CAD generation and geometry-aware simulation.
+- Automated vision-language interpretation, object/part detection, or region segmentation.
+- OCR, depth estimation, multi-view 3D reconstruction, and image registration.
+- Editable 3D/CAD geometry creation, STEP/3MF viewing, or geometry-aware simulation.
+- Instrument-specific scientific image decoding and measurement for DICOM, NIfTI, microscopy, photoacoustic, MRI, CT, and other scientific formats.
 - Automated physics/material/biology analysis of uploaded visuals.
-- Shared cloud asset storage and synchronized multi-person editing.
+- Shared cloud asset storage and synchronized multi-person editing. IndexedDB assets are local to the browser and are not synchronized by the GitHub Pages deployment.
 
 These are explicit development targets, not capabilities that the current sketchpad already performs.
 

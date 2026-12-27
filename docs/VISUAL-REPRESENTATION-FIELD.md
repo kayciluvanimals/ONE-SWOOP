@@ -60,22 +60,22 @@ The sequence is not a mandatory gate. Contributors can enter at any point and mo
 ## Current implementation status
 
 Already present in the current visual workspace:
-- Browser-based freehand drawing canvas with color, brush size, eraser, undo, clear, PNG export, and save-to-workspace action.
-- Image-reference upload and preview path.
-- Visual creation records connected to the shared entity map.
-- Separate multimodal intake for image, audio, video, text, CSV, and JSON metadata.
+- Browser-based drawing canvas with pen, line, arrow, rectangle, ellipse, color, brush size, eraser, undo, clear, PNG export, and save-to-workspace action.
+- Image-reference upload and interactive inspection with zoom, pan, rotate, flip, image pins, attached notes, and original-file download.
+- Video playback and frame capture into linked visual records.
+- Interactive OBJ, STL, PLY, GLB, and glTF viewing; PDF/SVG, audio/video, CSV/TSV, and JSON previews.
+- Visual creation records connected to the shared entity map; captured video frames retain their source link.
+- Original uploaded files stored in browser-local IndexedDB, plus the existing JSON workspace export/import.
 - A visual world surface and visual connection graph.
 
 Still to implement:
-- Durable binary asset storage and shared access across browsers/contributors.
-- Native 3D model viewing and editing for formats such as GLB/glTF, OBJ, and STL.
-- CAD/solid model viewing and conversion workflows for formats such as STEP and 3MF.
-- Diagram/whiteboard layers, annotations, version comparison, and editable shape objects.
-- Video/animation timeline and frame extraction.
-- Instrument-specific image analysis and scientific segmentation/measurement.
+- Shared cloud binary asset storage and access across browsers/contributors; current IndexedDB assets remain local to one browser.
+- Editable 3D geometry, CAD/solid viewing and conversion for formats such as STEP and 3MF.
+- Diagram/whiteboard layers, richer editable shape objects, and visual version comparison.
+- Video/animation timeline, multi-frame extraction, and synchronized multi-view playback.
+- Instrument-specific scientific image analysis and segmentation/measurement.
 - Computer-vision interpretation connected to the visual artifact records.
 - Shared live collaboration and synchronized visual editing.
-- Reliable deployment of the visual workspace from this same GitHub repository.
 
 A file being uploaded or displayed does not mean it has been scientifically interpreted, physically tested, or made. Each stage must be recorded accurately.
 

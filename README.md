@@ -32,3 +32,8 @@ Open `index.html` in a modern browser. No build step is required.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Add work in small, reviewable changes and include sources, units, methods, conditions, and uncertainty where applicable.
+
+
+## Visual creation and visual intelligence
+
+- [Visual Intelligence & Creation Pipeline](docs/VISUAL-INTELLIGENCE-PIPELINE.md) — sketches, image references, multi-scale visual analysis, geometry recovery, cross-modal connections, computational exploration, and routes toward making.

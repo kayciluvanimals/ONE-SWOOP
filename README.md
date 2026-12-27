@@ -1,3 +1,31 @@
-no blame just figuring out stuff/troubleshooting/JUST COOK
 # ONE-SWOOP
-eternal immortality health, morphology, regeneration, thought thought stream communication between all, free for all, no bs, just for ALL to be universe among infinite universe
+
+One connected creation environment for analyzing, designing, modeling, making, and sharing across domains.
+
+**Open the workspace:** [Creation Field](index.html)  
+**Open the original network map:** [Cosmic Map](cosmic%20map.html)  
+**Open the organism atlas:** [Constellation Atlas](constellation%20atlas.html)
+
+## Connected modules
+
+- **Everything Analyzer** — general-purpose entity, property, observation, and connection map. It is not restricted to a research topic or a fixed catalog.
+- **Material Maker** — composition workbench, target-property notes, structure and processing concepts, and candidate records.
+- **Health Tech / BodyScanatron 4000** — imaging and sensing methods, observation records, biological measurements, and links to models.
+- **LifePrint** — connected living-system concepts across molecular, cellular, tissue, organ, whole-system, morphology, repair, and regeneration scales.
+- **Mathematics & Physics** — equations, arithmetic calculations, assumptions, parameters, and simulation records.
+- **Creation & Making** — component, material, process, testing, and iteration plans.
+- **Collaborator Spawn** — contributor entry points and ways to add and connect work.
+
+## How data works right now
+
+The Creation Field is a browser-based, local-first prototype. Its records are saved in the current browser's local storage. Use **Export all data** to download a JSON snapshot and **Import data** to load it elsewhere. A public repository does not automatically synchronize visitors' browser data. Shared live collaboration requires a shared database/API and access controls; that is a separate implementation step.
+
+The current modules organize user-entered data and perform limited local calculations. They do not claim to perform physical measurement, medical diagnosis, material synthesis, biological modification, fabrication, or teleportation. Keep observed, measured, calculated, predicted, hypothesized, design, and unknown information distinguishable.
+
+## Run locally
+
+Open `index.html` in a modern browser. No build step is required.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Add work in small, reviewable changes and include sources, units, methods, conditions, and uncertainty where applicable.

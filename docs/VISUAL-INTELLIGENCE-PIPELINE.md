@@ -71,3 +71,108 @@ Not yet connected:
 - Shared cloud asset storage and synchronized multi-person editing.
 
 These are explicit development targets, not capabilities that the current sketchpad already performs.
+
+
+## Complete visual representation catalogue
+
+Treat these as compatible views of the same creation, not separate project types. A single artifact may have many linked representations, and each representation can be inspected at whole-object, component, surface, and fine-detail scales.
+
+### 1. Human expression and concept capture
+- Freehand sketches, doodles, paint, ink, pencil, marker, and stylus drawings.
+- Handwriting, labels, callouts, arrows, notes, and annotated photographs.
+- Moodboards, reference boards, collages, visual collections, and inspiration walls.
+- Storyboards, comic panels, sequential concept frames, and visual narratives.
+- Whiteboards, mind maps, concept maps, flowcharts, and relationship diagrams.
+- Voice-described visuals and text prompts attached to the exact region or object being described.
+
+### 2. Illustration, image, and graphic forms
+- Raster images, vector drawings, icons, symbols, typography, posters, and infographics.
+- Technical illustrations, assembly instructions, cutaways, and labeled diagrams.
+- Scientific figures, plots, charts, tables rendered visually, and annotated data graphics.
+- Photo references, macro photography, photogrammetry images, panoramas, and 360-degree imagery.
+- Textures, material swatches, color maps, normal maps, displacement maps, and image masks.
+- Layered compositions with editable objects, transparency, blend modes, and region annotations.
+
+### 3. Geometry, product, and engineering views
+- 2D plans, elevations, sections, profiles, dimensioned drawings, and orthographic projections.
+- Isometric, axonometric, perspective, and exploded assembly views.
+- 3D meshes, point clouds, voxel models, signed-distance fields, parametric solids, and surface models.
+- CAD parts, assemblies, constraints, joints, tolerances, and motion envelopes.
+- Wiring diagrams, circuit layouts, PCB views, piping/instrumentation diagrams, and system schematics.
+- Mechanism diagrams, force diagrams, kinematic chains, component trees, and routing layouts.
+- Structural, stress, strain, deformation, thermal, fluid, electromagnetic, acoustic, and optical result maps.
+
+### 4. Materials and microscopic representations
+- Macro appearance, finish, color, gloss, translucency, reflectance, and texture.
+- Cross-sections, layer stacks, coatings, membranes, interfaces, and composite layouts.
+- Micrographs, grain structures, fibers, pores, cracks, inclusions, phases, and defects.
+- Atomic, molecular, crystal-lattice, polymer-chain, and molecular-assembly views.
+- Spectral plots, diffraction patterns, phase diagrams, property maps, and composition maps.
+- Simulated microstructures and multiscale links from molecular or microstructure views to bulk properties.
+
+### 5. Biology, organism, and life-science views
+- Whole-organism silhouettes, external morphology, poses, movement, and body proportions.
+- Anatomy, organ systems, tissue layers, cellular structures, and subcellular components.
+- Histology, pathology slides, microscopy, cell maps, and spatial omics visualizations.
+- Genome maps, chromosome views, regulatory networks, molecular pathways, protein structures, and interaction maps.
+- Physiological time series, organ function maps, body-system diagrams, and species-specific comparative anatomy.
+- Growth, healing, repair, regeneration, aging, and morphology changes shown as time series or linked states.
+
+### 6. Instrument and scientific imaging
+- Optical and fluorescence microscopy; brightfield, darkfield, confocal, and electron microscopy.
+- X-ray projection, radiography, fluoroscopy, CT, and micro-CT.
+- MRI and functional MRI, including slices, volumes, segmentation overlays, and 3D reconstructions.
+- Ultrasound, Doppler, elastography, and 3D/4D ultrasound.
+- Photoacoustic imaging, including water-bath acquisition geometries and reconstructed signal maps.
+- Thermal/infrared, hyperspectral, multispectral, spectroscopy, and spectral imaging.
+- Electrical impedance tomography, magnetic and electromagnetic sensing, and other field-based reconstructions.
+- Raw signals, sinograms, k-space or acquisition-space views, reconstructed images, and quality/control maps when available.
+
+### 7. Time, motion, and dynamic views
+- Video, frame sequences, stop-motion, animation, and keyframe timelines.
+- Motion paths, trajectories, poses, skeletal rigs, deformation fields, and morph sequences.
+- Before/after comparisons, synchronized multi-angle playback, and time-aligned sensor overlays.
+- Growth, fluid flow, diffusion, wave propagation, field evolution, and changing environments.
+- Interactive playback with frame selection, annotations, event markers, and links to source timestamps.
+
+### 8. Spatial, environmental, and immersive views
+- Maps, terrain, topography, bathymetry, elevation, contours, and geographic layers.
+- Floor plans, site plans, room layouts, landscapes, habitats, gardens, buildings, and interior scenes.
+- Coordinate axes, reference frames, spatial graphs, paths, navigation, and distance/scale overlays.
+- Portals, openings, nested spaces, geometric transformations, and alternate spatial configurations.
+- Real-time 3D scenes, virtual walkthroughs, panoramic environments, and immersive/VR-ready scenes.
+- Weather, water, lighting, vegetation, ecological relationships, and environmental simulation layers.
+
+### 9. Computation, data, and model visualizations
+- Line, bar, scatter, histogram, contour, surface, vector-field, and phase-space plots.
+- Heatmaps, uncertainty maps, sensitivity maps, parameter sweeps, optimization landscapes, and residual maps.
+- Network graphs, connectomes, dependency maps, causal hypotheses, and provenance graphs.
+- Side-by-side model comparisons, overlays, difference maps, and interactive dashboards.
+- Equation-linked diagrams where selecting a variable highlights its location in the model and visual artifact.
+- Simulation playback and interactive parameter controls whose outputs remain linked to the inputs and model version.
+
+### 10. Shared visual operations
+- Zoom, pan, rotate, crop, mirror, align, register, overlay, compare, annotate, measure, and inspect.
+- Switch between 2D, 2.5D, 3D, section, exploded, schematic, and rendered views when source data supports them.
+- Link a selected region, component, pixel/voxel, mesh part, time frame, or coordinate to entities and measurements.
+- Preserve original, edited, derived, and generated versions with explicit lineage.
+- Export previews and source assets in suitable interoperable formats without discarding the original.
+
+## Visual intelligence should understand relationships between views
+
+For example, a hand sketch of a device can link to a dimensioned drawing, a 3D assembly, a material cross-section, a simulation result, an exploded view, and a fabrication drawing. A biological image can link to a segmented region, tissue map, molecular pathway, and time-series observation. A world sketch can link to terrain geometry, water and lighting simulations, a navigable 3D scene, and its component assets.
+
+The computer-intelligence layer should be able to move between these views, explain what corresponds across them, identify missing information, and create candidate derived views. It must preserve the original and label inferred or generated content rather than silently treating it as measured fact.
+
+## Build target: visual workspace, not a gallery
+
+The interface should provide:
+- A canvas/board where people place, draw, arrange, annotate, and connect visual artifacts.
+- A viewer appropriate to each format: image, diagram, video, 3D scene, CAD/mesh, scientific volume, or plot.
+- A representation switcher showing every available view of the selected creation.
+- A side-by-side comparison and overlay workspace.
+- A visual-to-analysis panel that exposes machine interpretations, extracted geometry, measurements, assumptions, and unresolved questions.
+- A connected creation map where visual regions and components link to materials, biology, physics, spatial models, and making plans.
+- Shared project storage and collaboration so people and computer agents can work from the same source artifacts.
+
+The workspace must not pretend that one viewer supports every file type. Unsupported formats should retain their original file, show metadata and a useful preview where possible, and clearly identify the missing viewer or analysis capability.

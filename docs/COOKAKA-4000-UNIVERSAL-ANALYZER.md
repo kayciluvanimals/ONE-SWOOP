@@ -1,10 +1,24 @@
 # COOKAKA 4000 — Universal Analyzer & Infinite Subject Connectome
 
+## Governing definition: immaculate all-axes connectome
+
+COOKAKA 4000 IS the all-axes, all-subjects immaculate Analyzer. The connectome is the Analyzer itself: one indivisible, continuously connected field—not separate discipline pages, siloed tools, detached databases, specialty scanners or a separate research project.
+
+For any given subject, COOKAKA determines and connects the complete relevant set of axes: every property, state, structure, configuration, scale, process, interaction, field, signal, mathematical description, physical behavior, context, constraint and possibility. It does not stop at the examples or catalog entries in this document. Every subject opens into its full connected universe, and every connection can lead to further relevant connections.
+
+COOKAKA's rule is **immaculateness: no harm, no degradation, no destructive acquisition, no needless alteration, no ionizing sensing, no BS.** It selects and coordinates ways to observe, reconstruct, understand, calculate and configure the subject while preserving that subject. If a measurement method could harm or alter it, that method is not an immaculate method for that subject. The Analyzer must find a non-harmful route, use already available observations or computational inference, or state that a particular measurement cannot be made immaculately. It must never quietly trade the subject's integrity for data.
+
+The operating loop is:
+
+**Observe → reconstruct → understand → calculate → configure → observe again.**
+
+This is not a finite catalog, a medical scanner, or a claim that every physical instrument and computational engine is already deployed in the current website. It is the governing design and behavior of the COOKAKA itself: all axes, all subjects, all connections, with immaculateness as a hard invariant.
+
 ## Purpose
 
-COOKAKA 4000 is the universal intelligence and action field inside ONE-SWOOP. It is not a medical scanner, a health-tech page, a single sensor, or disconnected calculators. It connects observation, representation, analysis, calculation, modeling, design, simulation, testing, and—where a safe connected mechanism exists—action across practically any subject.
+COOKAKA 4000 is the universal intelligence and action field inside ONE-SWOOP. It is not a medical scanner, a health-tech page, a single sensor, or disconnected calculators. It connects every relevant axis of every subject through observation, representation, analysis, calculation, modeling, design, simulation, configuration and re-observation.
 
-The subject universe is open-ended. Every subject has an expandable universe of properties, states, structures, processes, mathematics, measurements, signals, interactions, representations, models, tools, and possible operations. Every list below is an entry map, never a ceiling.
+The subject universe is infinite/open-ended. Every subject has all of its relevant properties, states, structures, processes, mathematics, measurements, signals, interactions, representations, models, tools and possible operations connected. Every list below is an entry map, never a ceiling.
 
 ## One connected field
 

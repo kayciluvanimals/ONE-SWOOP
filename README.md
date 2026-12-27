@@ -6,14 +6,15 @@ One connected creation environment for analyzing, designing, modeling, making, a
 **Open the original network map:** [Cosmic Map](cosmic%20map.html)  
 **Open the organism atlas:** [Constellation Atlas](constellation%20atlas.html)
 **Connected system details:** [Module and data design](docs/CONNECTED-CREATION-SYSTEM.md)
-**Full EISIAU capability map:** [All intended capability areas](docs/EISIAU-CAPABILITY-MAP.md)
+**Full EISIAU capability map:** [All intended capability areas](docs/EISIAU-CAPABILITY-MAP.md)  
+**Universal Everything Analyzer:** [Multimodal imaging, sensing, mathematics and computational intelligence](docs/UNIVERSAL-EVERYTHING-ANALYZER.md)
 **Full-scope build roadmap:** [Scope-preserving development roadmap](docs/FULL-SCOPE-BUILD-ROADMAP.md)
 
 ## Connected modules
 
 - **Everything Analyzer** — general-purpose entity, property, observation, and connection map. It is not restricted to a research topic or a fixed catalog.
 - **Material Maker** — composition workbench, target-property notes, structure and processing concepts, and candidate records.
-- **Health Tech / BodyScanatron 4000** — imaging and sensing methods, observation records, biological measurements, and links to models.
+- **Universal Everything Analyzer / BodyScanatron 4000** — one multimodal sensing and intelligence field spanning imaging, signals, measurements, mathematics, physics, materials, biology, environments and nonliving systems. Biological/health analysis is one connected application, not a separate analyzer.
 - **LifePrint** — connected living-system concepts across molecular, cellular, tissue, organ, whole-system, morphology, repair, and regeneration scales.
 - **Mathematics & Physics** — equations, arithmetic calculations, assumptions, parameters, and simulation records.
 - **Creation & Making** — component, material, process, testing, and iteration plans.
@@ -39,3 +40,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Add work in small, reviewable changes an
 
 - [Visual Representation Field](docs/VISUAL-REPRESENTATION-FIELD.md) — the shared visual workspace for sketches, diagrams, references, 3D/CAD assets, scans, animation, simulations, computer inspection, and connected creation records.
 - [Visual Intelligence & Creation Pipeline](docs/VISUAL-INTELLIGENCE-PIPELINE.md) — sketches, image references, multi-scale visual analysis, geometry recovery, cross-modal connections, computational exploration, and routes toward making.
+- [Universal Everything Analyzer](docs/UNIVERSAL-EVERYTHING-ANALYZER.md) — imaging and sensing modalities, ionizing/non-ionizing distinctions, scientific reconstruction, eigenvalue methods, Riemannian geometry, tensor calculus, inverse problems, numerical solvers and connected visual outputs.

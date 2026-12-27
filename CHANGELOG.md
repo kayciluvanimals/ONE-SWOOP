@@ -1,11 +1,17 @@
 # ONE-SWOOP change log
 
-## 2026-11-18
-- Added `constellation atlas.html`, a visual atlas for the nine current entries in `data/organisms.json`: Inu, Bibi, Chestnut, Sylvia, Pinkie, Touille, Nala, Dusti, and Kayci.
-- The atlas labels its star placements and connecting lines as illustrative only; they are not measured positions or verified biological connections.
-- Kept the original `cosmic map.html` unchanged.
-- Added browser-local per-subject work notes and a JSON export for those notes. These notes do not write to the repository.
-- The atlas is a separate page; the existing homepage redirect remains unchanged.
+## 2026-12-27
+- Replaced the homepage redirect with the ONE-SWOOP Creation Field, a responsive multi-module workspace.
+- Added the general-purpose Everything Analyzer and universal entity/connection registry.
+- Added Material Maker composition workbench and candidate records.
+- Added Health Tech imaging-method catalogue and observation records.
+- Added LifePrint living-system entry points.
+- Added Mathematics & Physics calculation/model records.
+- Added Creation & Making plans and a Collaborator Spawn entry page.
+- Added local JSON import/export and browser-local persistence.
+- Kept the original Cosmic Map and Constellation Atlas available as separate pages.
+- Documented the local-first behavior and the additional work needed for shared live collaboration.
 
-## Tracking future changes
-GitHub's commit history records dated file changes. Use a descriptive commit message for each edit, and export atlas notes periodically if you want a separate copy.
+## 2026-11-18
+- Added the Constellation Atlas and browser-local notes.
+- Kept the original interactive Cosmic Map unchanged.

@@ -36,4 +36,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Add work in small, reviewable changes an
 
 ## Visual creation and visual intelligence
 
+
+- [Visual Representation Field](docs/VISUAL-REPRESENTATION-FIELD.md) — the shared visual workspace for sketches, diagrams, references, 3D/CAD assets, scans, animation, simulations, computer inspection, and connected creation records.
 - [Visual Intelligence & Creation Pipeline](docs/VISUAL-INTELLIGENCE-PIPELINE.md) — sketches, image references, multi-scale visual analysis, geometry recovery, cross-modal connections, computational exploration, and routes toward making.

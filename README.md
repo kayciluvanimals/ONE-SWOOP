@@ -15,7 +15,6 @@ One connected creation environment for analyzing, designing, modeling, making, a
 
 - **COOKAKA 4000** — the immaculate all-axes Analyzer/connectome for any subject. Everything is connected; no harm, no degradation, no destructive acquisition, no ionizing sensing and no BS. Observe → reconstruct → understand → calculate → configure → observe again. It is not a separate research project or a fixed catalog.
 - **Material Maker** — composition workbench, target-property notes, structure and processing concepts, and candidate records.
-- **COOKAKA 4000 / Universal Everything Analyzer / BodyScanatron 4000** — one universal intelligence and action field for any subject, spanning sensing, signals, measurements, mathematics, physics, materials, biology, environments and nonliving systems. Biological/health analysis is one connected application, not a separate analyzer. Non-harmful sensing excludes ionizing acquisition and requires subject-specific checks for all active methods.
 - **LifePrint** — connected living-system concepts across molecular, cellular, tissue, organ, whole-system, morphology, repair, and regeneration scales.
 - **Mathematics & Physics** — equations, arithmetic calculations, assumptions, parameters, and simulation records.
 - **Creation & Making** — component, material, process, testing, and iteration plans.

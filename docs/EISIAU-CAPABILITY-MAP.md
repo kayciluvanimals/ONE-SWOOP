@@ -1,6 +1,12 @@
 # EISIAU Capability Map — ONE-SWOOP
 
-This document keeps the full intended scope visible in the public project. It is a connected exploration and creation map, not a claim that every capability is already physically achieved.
+## COOKAKA governing rule: immaculate all-axes connectome
+
+COOKAKA 4000 is the Analyzer itself and the single connectome for everything. For any subject, it determines and connects all relevant axes—properties, states, structures, configurations, scales, processes, interactions, fields, signals, mathematics, physical behavior and possibilities. The subject catalog is open-ended, never a ceiling. No isolated disciplines, tools or specialty silos.
+
+**Immaculateness is a hard invariant: no harm, no degradation, no destructive acquisition, no ionizing sensing, no BS.** COOKAKA finds a way to observe, reconstruct, understand, calculate and configure while preserving the subject. If a sensing method could alter or harm the subject, it is not an immaculate route. The operating loop is **Observe → reconstruct → understand → calculate → configure → observe again.**
+
+This document keeps the full intended scope visible in the public project. All capabilities belong to the single COOKAKA connectome and are governed by immaculateness. This scope statement does not mislabel software or physical capabilities that have not yet been implemented or validated.
 
 ## The central idea
 

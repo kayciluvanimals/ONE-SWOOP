@@ -15,7 +15,7 @@ const groups=[
 ];
 const universal=['subject identity and exact objective','relevant properties, states, structures and processes','scales and transitions between scales','locations, points, regions, angles, boundaries and cross-sections','variables, parameters, conditions and constraints','signals, measurements, observations and inferred quantities','individual mechanisms and pairwise / higher-order interactions','directional, reciprocal, simultaneous and sequential effects','time dependence, feedback, synchronization and history','uncertainty, missing information and alternative explanations','best next observation or calculation, chosen from current findings'];
 function words(s){return (String(s||'').toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]).filter(x=>x.length>1)}
-function workspace(){let a=[];for(const k of ['one-swoop-creation-field-v1','one-swoop-creation-studio-v1']){try{const x=JSON.parse(localStorage.getItem(k)||'null');if(x)a.push(JSON.stringify(x).slice(0,16000))}catch(e){}}a.push([...document.querySelectorAll('input:not([type=file]),textarea,[contenteditable=true]')].map(e=>e.value||e.textContent||'').filter(Boolean).join(' '));return a.join(' ').slice(0,30000)}
+function workspace(){let a=[];for(const k of ['one-swoop-creation-field-v1','one-swoop-creation-studio-v1']){try{const x=JSON.parse(localStorage.getItem(k)||'null');if(x)a.push(JSON.stringify(x).slice(0,16000))}catch(e){}}a.push((document.body.innerText||'').slice(0,18000));a.push([...document.querySelectorAll('input:not([type=file]),textarea,[contenteditable=true]')].map(e=>e.value||e.textContent||'').filter(Boolean).join(' '));return a.join(' ').slice(0,42000)}
 function analyze(prompt){
  const corpus=(String(prompt||'')+' '+workspace()).toLowerCase(),tokens=new Set(words(corpus));
  const ranked=groups.map(g=>({g,score:words(g.terms).reduce((n,t)=>n+(tokens.has(t)?1:0),0)})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,5);
@@ -50,7 +50,10 @@ function boot(){
  document.head.append(style);field.insertAdjacentElement('afterend',panel);
  const run=()=>{const r=analyze($('#iw-query').value);render(r);$('#iw-status').textContent='Analysis refreshed · '+new Date().toLocaleTimeString();window.ONE_SWOOOP_IMMACULATE_ANALYSIS=r;};
  $('#iw-run').addEventListener('click',run);$('#iw-query').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')run()});
- document.addEventListener('one-swoop:analysis-input',run);
+ let refreshTimer=null;const scheduleRefresh=()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(run,650)};
+ document.addEventListener('input',e=>{if(!panel.contains(e.target))scheduleRefresh()});
+ document.addEventListener('change',e=>{if(!panel.contains(e.target))scheduleRefresh()});
+ document.addEventListener('one-swoop:analysis-input',scheduleRefresh);
  window.ONE_SWOOOP_IMMACULATE_WAYS={analyze,run,version:'1.0.0'};run();return true;
 }
 if(!boot()){let tries=0;const timer=setInterval(()=>{if(boot()||++tries>30)clearInterval(timer)},100)}

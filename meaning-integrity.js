@@ -45,14 +45,14 @@ function create(original,clarification='',notMeant=''){
   status:clean(clarification)?'meaning clarified by user':'original meaning preserved; interpretation remains open',
   revisions:[]
  };
- records.unshift(record);persist();render();return record;
+ records.unshift(record);persist();render();document.dispatchEvent(new CustomEvent('one-swoop:analysis-input'));return record;
 }
 function revise(id,patch){
  const r=records.find(x=>x.id===id);if(!r)return null;
  r.revisions.push({at:now(),previous:{intendedMeaning:r.intendedMeaning,mustNotReduceTo:r.mustNotReduceTo},patch:{...patch}});
  if(Object.prototype.hasOwnProperty.call(patch,'intendedMeaning'))r.intendedMeaning=clean(patch.intendedMeaning);
  if(Object.prototype.hasOwnProperty.call(patch,'mustNotReduceTo'))r.mustNotReduceTo=clean(patch.mustNotReduceTo);
- r.status='meaning refined by user';persist();render();return r;
+ r.status='meaning refined by user';persist();render();document.dispatchEvent(new CustomEvent('one-swoop:analysis-input'));return r;
 }
 function get(id){return id?records.find(x=>x.id===id)||null:records.map(x=>({...x}))}
 function render(){

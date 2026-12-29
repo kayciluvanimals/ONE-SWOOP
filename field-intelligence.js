@@ -38,6 +38,7 @@ function scan(){
  const tokens=new Set(words(text+' '+corpusText));const scores={};
  for(const [topic,terms] of Object.entries(vocab)){scores[topic]=terms.reduce((n,t)=>n+(tokens.has(t)?1:0),0)}
  const topics=Object.entries(scores).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
+ const matchedEntities=(state.knowledge?.entityRecords||[]).filter(e=>[e.name,...(e.aliases||[])].some(n=>{const z=words(n);return z.length&&z.every(w=>tokens.has(w))}));
  const relations=links.filter(([a,b])=>topics.includes(a)&&topics.includes(b)).map(x=>x[2]);
  const heading=document.querySelector('[aria-selected=true]')?.innerText||document.querySelector('h2')?.innerText||document.title;
  const page=(heading||'Creation Field').replace(/\s+/g,' ').trim().slice(0,70);
@@ -48,7 +49,7 @@ function scan(){
  const summary=topics.length?'Current view connects '+topics.join(', ')+'. '+(wordsEntered?'Current input is included in this reading.':'Visible content and workspace controls are included in the shared context.'):'Reading the current page, visible controls, visual elements and workspace content; add or open a creation to deepen its context.';
  document.getElementById('fic-page').textContent='Current view: '+page+' · whole-site context remains connected';
  document.getElementById('fic-summary').textContent=summary;
- document.getElementById('fic-topics').innerHTML=(topics.length?topics:['creation field']).map(t=>'<span class="fic-tag">'+t+'</span>').join('');
+ document.getElementById('fic-topics').innerHTML=[...(topics.length?topics:['creation field']),...matchedEntities.slice(0,12).map(e=>e.name)].map(t=>'<span class="fic-tag">'+t+'</span>').join('');
  document.getElementById('fic-links').innerHTML=(relations.length?relations.slice(0,4).map(t=>'<div class="fic-link">↔ '+t+'</div>'):['Cross-domain links appear as related concepts enter the workspace.']).map(t=>'<div class="fic-link">'+t+'</div>').join('');
  document.getElementById('fic-state').textContent='LIVE · '+entities+' VISIBLE ITEMS · '+media+' VISUALS'+(state.knowledge?' · '+state.knowledge.domains.length+' KNOWLEDGE DOMAINS':'');
  document.getElementById('fic-event').textContent=state.last||'Shared context is tracking navigation, text entry, visual elements and workspace changes.';
@@ -65,7 +66,9 @@ window.ONE_SWOOOP_INTELLIGENCE={
  refresh:scan,record,
  search(query){
   const q=words(String(query||''));if(!state.knowledge||!q.length)return [];
-  return state.knowledge.domains.map(d=>{const hay=words([d.name,d.summary,...d.concepts,...d.methods].join(' '));const score=q.reduce((n,w)=>n+(hay.includes(w)?1:0),0);return {id:d.id,name:d.name,summary:d.summary,concepts:d.concepts,methods:d.methods,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  const entities=(state.knowledge.entityRecords||[]).map(e=>{const hay=words([e.name,e.detail,e.kind,...(e.aliases||[]),...(e.connections||[]),...(e.equations||[])].join(' '));const score=q.reduce((n,w)=>n+(hay.includes(w)?1:0),0);return {...e,score,type:'entity'}});
+  const domains=state.knowledge.domains.map(d=>{const hay=words([d.name,d.summary,...d.concepts,...d.methods].join(' '));const score=q.reduce((n,w)=>n+(hay.includes(w)?1:0),0);return {id:d.id,name:d.name,summary:d.summary,concepts:d.concepts,methods:d.methods,score,type:'domain'}});
+  return [...entities,...domains].filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
  },
  getKnowledge:()=>state.knowledge
 };

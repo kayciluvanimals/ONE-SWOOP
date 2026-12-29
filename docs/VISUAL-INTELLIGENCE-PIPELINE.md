@@ -179,3 +179,11 @@ The interface should provide:
 - Shared project storage and collaboration so people and computer agents can work from the same source artifacts.
 
 The workspace must not pretend that one viewer supports every file type. Unsupported formats should retain their original file, show metadata and a useful preview where possible, and clearly identify the missing viewer or analysis capability.
+
+
+
+## Current Creation Studio intelligence field
+
+The Creation Studio now has a persistent **Intelligence everywhere** dock that remains available while moving between Health Regeneration & Morphology, Matter Maker, the Visual Design Board, and the Connected Design Map. It captures a natural-language creation request, records the active view and existing workspace context, classifies relevant subject areas using local rules, produces a structured work brief, saves a request queue in browser-local workspace state, and exports those briefs as JSON.
+
+This is the first shared interaction and context layer—not an autonomous general reasoning model. It does not yet interpret arbitrary images, derive scientific conclusions, run general-purpose physics or biological solvers, edit CAD geometry from language, or execute physical fabrication. The next intelligence capability must operate on the actual visual artifacts and design records in every area, preserve provenance and uncertainty, and return editable visual and computational results to the same workspace.

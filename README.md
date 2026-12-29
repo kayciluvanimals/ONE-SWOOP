@@ -2,7 +2,7 @@
 
 One connected creation environment for analyzing, designing, modeling, making, and sharing across domains.
 
-**Open the workspace:** [Creation Field](index.html)  
+**Open the workspace:** [Creation Field](index.html)  \n**Open the visual design workspace:** [Creation Studio](creation-studio.html)  
 **Open the original network map:** [Cosmic Map](cosmic%20map.html)  
 **Open the organism atlas:** [Constellation Atlas](constellation%20atlas.html)
 **Connected system details:** [Module and data design](docs/CONNECTED-CREATION-SYSTEM.md)

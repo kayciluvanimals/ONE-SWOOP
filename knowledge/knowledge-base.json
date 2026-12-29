@@ -1,0 +1,543 @@
+{
+  "id": "one-swoop-knowledge-field",
+  "version": "1.0.0",
+  "title": "ONE-SWOOP Accumulated Knowledge Field",
+  "description": "A structured, expandable knowledge corpus for the universal Analyzer and connected creation field. Entries are reusable starting knowledge, not a ceiling on what COOKAKA may discover or connect.",
+  "principles": [
+    {
+      "id": "open-subject-universe",
+      "name": "Open-ended subject universe",
+      "detail": "Any subject can be examined across every relevant property, state, structure, scale, process, interaction, field, signal, mathematical description, physical behavior, context and possibility. Lists are entry points, never limits."
+    },
+    {
+      "id": "immaculate-loop",
+      "name": "Immaculate observe-understand-create loop",
+      "detail": "Observe → reconstruct → understand → calculate → configure → observe again. Preserve the subject; do not use destructive acquisition or needlessly alter it. Respect the project's no-ionizing-sensing constraint."
+    },
+    {
+      "id": "one-connectome",
+      "name": "One connected Analyzer / Connectome",
+      "detail": "All entities, observations, visuals, equations, models, materials, organisms, spaces, designs and outcomes connect through one shared field. Domain views are lenses over shared context, not isolated systems."
+    },
+    {
+      "id": "evidence-separation",
+      "name": "Explicit information states",
+      "detail": "Keep observed, measured, calculated, predicted, hypothesized, designed, established, unknown, contradicted and not-comparable information distinct. A link is not automatically causation."
+    },
+    {
+      "id": "provenance",
+      "name": "Preserve provenance and lineage",
+      "detail": "Keep originals, units, coordinate systems, timepoints, methods, assumptions, uncertainty, sources and derivation lineage attached to results."
+    },
+    {
+      "id": "all-axes",
+      "name": "Subject-dependent all-axes analysis",
+      "detail": "Determine the relevant dimensions dynamically from the subject, goal and available evidence. Include scale, geometry, topology, composition, state, behavior, boundary conditions, interactions and uncertainty as relevant."
+    }
+  ],
+  "domains": [
+    {
+      "id": "universal-analysis",
+      "name": "COOKAKA 4000 · Universal Everything Analyzer",
+      "summary": "Universal all-axes analysis for living and nonliving subjects, from subatomic and molecular scales through components, organisms, environments and larger systems.",
+      "concepts": [
+        "subject representation",
+        "entity graph",
+        "multiscale analysis",
+        "sensor fusion",
+        "inverse problems",
+        "causal hypotheses",
+        "uncertainty",
+        "adaptive measurement",
+        "digital twins",
+        "differentiable models",
+        "Bayesian reconstruction",
+        "physics-informed learning"
+      ],
+      "methods": [
+        "cross-modal registration",
+        "feature extraction",
+        "segmentation",
+        "parameter estimation",
+        "sensitivity analysis",
+        "uncertainty propagation",
+        "model comparison",
+        "graph traversal",
+        "constraint solving",
+        "optimization"
+      ],
+      "connections": [
+        "imaging-sensing",
+        "mathematics-physics",
+        "materials",
+        "biology",
+        "visual-intelligence",
+        "spatial-worlds",
+        "fabrication"
+      ]
+    },
+    {
+      "id": "imaging-sensing",
+      "name": "Imaging, sensing & reconstruction",
+      "summary": "Non-destructive ways to observe and reconstruct subjects using optical, acoustic, electromagnetic, thermal, electrical, mechanical, chemical and other signals. Modality selection depends on subject, depth, resolution, contrast, speed and immaculateness constraints.",
+      "concepts": [
+        "multimodal imaging",
+        "photoacoustics",
+        "ultrasound",
+        "optical coherence tomography",
+        "diffuse optical imaging",
+        "hyperspectral imaging",
+        "fluorescence",
+        "Raman spectroscopy",
+        "infrared thermography",
+        "magnetic resonance",
+        "electrical impedance tomography",
+        "magnetometry",
+        "biosensing",
+        "acoustic microscopy",
+        "digital holography",
+        "polarimetry",
+        "spectroscopy",
+        "sensor fusion",
+        "tomographic reconstruction"
+      ],
+      "methods": [
+        "forward models",
+        "inverse reconstruction",
+        "regularization",
+        "compressed sensing",
+        "beamforming",
+        "time-of-flight",
+        "spectral unmixing",
+        "image registration",
+        "calibration",
+        "resolution analysis"
+      ],
+      "connections": [
+        "universal-analysis",
+        "biology",
+        "materials",
+        "mathematics-physics",
+        "visual-intelligence"
+      ]
+    },
+    {
+      "id": "mathematics-physics",
+      "name": "Mathematics & Physics Lab",
+      "summary": "Mathematical and physical descriptions for geometry, fields, matter, motion, energy, waves, fluids, transport, stability and change.",
+      "concepts": [
+        "linear algebra",
+        "eigenvalues and eigenvectors",
+        "singular value decomposition",
+        "tensor calculus",
+        "metric tensors",
+        "curvature tensors",
+        "differential geometry",
+        "topology",
+        "graph theory",
+        "calculus",
+        "differential equations",
+        "partial differential equations",
+        "Fourier analysis",
+        "wavelets",
+        "optimization",
+        "information theory",
+        "probability",
+        "Bayesian inference",
+        "classical mechanics",
+        "continuum mechanics",
+        "fluid dynamics",
+        "electromagnetism",
+        "thermodynamics",
+        "statistical mechanics",
+        "quantum mechanics",
+        "relativity",
+        "field theory",
+        "transport phenomena",
+        "reaction-diffusion",
+        "finite element methods",
+        "finite volume methods",
+        "boundary element methods"
+      ],
+      "methods": [
+        "dimensional analysis",
+        "conservation laws",
+        "constitutive equations",
+        "boundary-value problems",
+        "stability analysis",
+        "perturbation analysis",
+        "numerical integration",
+        "parameter sweeps",
+        "sensitivity analysis",
+        "inverse modeling"
+      ],
+      "connections": [
+        "universal-analysis",
+        "imaging-sensing",
+        "materials",
+        "biology",
+        "spatial-worlds",
+        "fabrication"
+      ]
+    },
+    {
+      "id": "materials",
+      "name": "Matter Maker · Materials & Matter",
+      "summary": "Computational exploration of composition, phases, molecular and atomic structure, microstructure, interfaces, processing, properties and candidate objects.",
+      "concepts": [
+        "atoms and molecules",
+        "chemical bonding",
+        "crystal lattices",
+        "polymers",
+        "alloys",
+        "ceramics",
+        "composites",
+        "hydrogels",
+        "biomaterials",
+        "metamaterials",
+        "membranes",
+        "coatings",
+        "porous materials",
+        "nanostructures",
+        "interfaces",
+        "defects",
+        "phase diagrams",
+        "microstructure",
+        "mechanical properties",
+        "elasticity",
+        "plasticity",
+        "fracture",
+        "fatigue",
+        "thermal conductivity",
+        "heat capacity",
+        "optical response",
+        "acoustic response",
+        "electrical conductivity",
+        "dielectric properties",
+        "magnetic response",
+        "surface energy",
+        "wettability",
+        "diffusion",
+        "corrosion",
+        "biocompatibility"
+      ],
+      "methods": [
+        "mixture rules with stated assumptions",
+        "molecular dynamics",
+        "density functional theory",
+        "finite element analysis",
+        "phase-field modeling",
+        "homogenization",
+        "structure-property modeling",
+        "multi-objective optimization",
+        "sensitivity analysis"
+      ],
+      "connections": [
+        "mathematics-physics",
+        "fabrication",
+        "biology",
+        "imaging-sensing",
+        "spatial-worlds"
+      ]
+    },
+    {
+      "id": "biology",
+      "name": "LifePrint · Biology, Morphology & Regeneration",
+      "summary": "Connected biological systems across genome, regulation, epigenetics, RNA, proteins, metabolites, cells, tissues, organs, physiology, morphology, repair and whole-organism function.",
+      "concepts": [
+        "genomics",
+        "regulatory DNA",
+        "chromatin",
+        "epigenetics",
+        "transcriptomics",
+        "RNA splicing",
+        "proteomics",
+        "protein complexes",
+        "post-translational modifications",
+        "metabolomics",
+        "cell states",
+        "cell lineage",
+        "cell signaling",
+        "extracellular matrix",
+        "mechanotransduction",
+        "vascularization",
+        "innervation",
+        "immune signaling",
+        "inflammation resolution",
+        "stem and progenitor cells",
+        "senescence",
+        "wound healing",
+        "tissue remodeling",
+        "organ physiology",
+        "morphogenesis",
+        "development",
+        "regeneration",
+        "homeostasis",
+        "aging biology",
+        "species-specific biology"
+      ],
+      "methods": [
+        "single-cell analysis",
+        "spatial omics",
+        "histology",
+        "molecular assays",
+        "longitudinal phenotyping",
+        "network analysis",
+        "mechanistic modeling",
+        "cell-cell communication analysis",
+        "multiscale tissue modeling"
+      ],
+      "connections": [
+        "imaging-sensing",
+        "materials",
+        "mathematics-physics",
+        "universal-analysis"
+      ]
+    },
+    {
+      "id": "visual-intelligence",
+      "name": "Visual Representation & Intelligence",
+      "summary": "Sketches, drawings, photos, screenshots, diagrams, microscopy, scans, 2D/3D geometry, CAD, meshes, point clouds, scenes, animations, maps and simulation outputs are first-class creation artifacts.",
+      "concepts": [
+        "visual asset lineage",
+        "object and region recognition",
+        "contours and edges",
+        "geometry recovery",
+        "multi-view reconstruction",
+        "camera geometry",
+        "depth estimation",
+        "segmentation",
+        "layers and annotations",
+        "coordinate transforms",
+        "3D meshes",
+        "point clouds",
+        "voxels",
+        "CAD assemblies",
+        "rendered scenes",
+        "visual comparison",
+        "uncertainty maps"
+      ],
+      "methods": [
+        "ingest and preserve",
+        "perceptual analysis",
+        "multi-scale inspection",
+        "geometry estimation",
+        "cross-modal alignment",
+        "candidate interpretation",
+        "editable geometry extraction",
+        "revision comparison"
+      ],
+      "connections": [
+        "universal-analysis",
+        "imaging-sensing",
+        "materials",
+        "biology",
+        "spatial-worlds",
+        "fabrication"
+      ]
+    },
+    {
+      "id": "spatial-worlds",
+      "name": "World & Spatial Studio · EISIAU",
+      "summary": "Create and model environments, terrain, water, atmosphere, lighting, habitats, buildings, living spaces, portals, coordinate systems and interactive worlds.",
+      "concepts": [
+        "coordinate systems",
+        "topology",
+        "metric geometry",
+        "terrain models",
+        "fluid surfaces",
+        "atmospheric fields",
+        "lighting",
+        "acoustics",
+        "spatial navigation",
+        "collision and contact",
+        "deformable environments",
+        "agent interaction",
+        "portals",
+        "wormhole concepts",
+        "geodesics",
+        "world state",
+        "environmental dynamics",
+        "Quozzi Space Traveler"
+      ],
+      "methods": [
+        "procedural geometry",
+        "spatial graphs",
+        "path planning",
+        "fluid and field simulation",
+        "rigid-body dynamics",
+        "deformable-body modeling",
+        "environmental rendering",
+        "multi-scale spatial mapping"
+      ],
+      "connections": [
+        "mathematics-physics",
+        "materials",
+        "visual-intelligence",
+        "fabrication",
+        "universal-analysis"
+      ]
+    },
+    {
+      "id": "fabrication",
+      "name": "Creation, Devices & Fabrication",
+      "summary": "Connect an idea or visual design to parts, materials, geometry, mechanisms, processing, assembly, tolerances, testing and iterative making.",
+      "concepts": [
+        "design for manufacture",
+        "CAD",
+        "parametric modeling",
+        "assemblies",
+        "mechanisms",
+        "robotic manipulation",
+        "additive manufacturing",
+        "subtractive manufacturing",
+        "molding",
+        "casting",
+        "lamination",
+        "microfabrication",
+        "surface treatment",
+        "tolerances",
+        "metrology",
+        "test plans",
+        "feedback control"
+      ],
+      "methods": [
+        "part decomposition",
+        "constraint-based design",
+        "toolpath planning",
+        "process simulation",
+        "assembly sequencing",
+        "tolerance analysis",
+        "verification planning"
+      ],
+      "connections": [
+        "materials",
+        "mathematics-physics",
+        "visual-intelligence",
+        "spatial-worlds",
+        "universal-analysis"
+      ]
+    },
+    {
+      "id": "eisiau",
+      "name": "EISIAU · Endless Immaculate Space Island Animal Universe",
+      "summary": "The complete world-creation and living-environment destination: starry waters, soft sands, fields, living spaces, animal-chosen environments, portals, morphing, regeneration, flight and spatial travel concepts.",
+      "concepts": [
+        "world generation",
+        "living environments",
+        "animal agency and choice",
+        "thought-thought communication concept",
+        "portals",
+        "spatial transport",
+        "morphology",
+        "regeneration",
+        "non-harmful food systems",
+        "Quozzi Space Traveler",
+        "starry waters",
+        "soft sands",
+        "living buildings"
+      ],
+      "methods": [
+        "world specification",
+        "environment modeling",
+        "spatial simulation",
+        "material exploration",
+        "visual iteration",
+        "capability decomposition"
+      ],
+      "connections": [
+        "spatial-worlds",
+        "biology",
+        "materials",
+        "mathematics-physics",
+        "fabrication",
+        "universal-analysis"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "imaging-sensing",
+      "to": "biology",
+      "why": "Signals and reconstructed images can describe biological structure, function and change across scales."
+    },
+    {
+      "from": "imaging-sensing",
+      "to": "materials",
+      "why": "Imaging and spectroscopy can reveal composition, phases, microstructure, interfaces and material response."
+    },
+    {
+      "from": "mathematics-physics",
+      "to": "imaging-sensing",
+      "why": "Forward physics, inverse problems and estimation methods connect measurements to reconstructed structure."
+    },
+    {
+      "from": "mathematics-physics",
+      "to": "materials",
+      "why": "Atomic structure, constitutive behavior, transport and fields shape material properties."
+    },
+    {
+      "from": "biology",
+      "to": "materials",
+      "why": "Tissues and biomaterials connect through mechanics, chemistry, interfaces, transport and compatibility."
+    },
+    {
+      "from": "biology",
+      "to": "mathematics-physics",
+      "why": "Biological form and function involve mechanics, fluid transport, electrical activity, reaction networks and dynamics."
+    },
+    {
+      "from": "visual-intelligence",
+      "to": "universal-analysis",
+      "why": "Every sketch, image, scene and model can become a connected subject with annotations, geometry and linked calculations."
+    },
+    {
+      "from": "visual-intelligence",
+      "to": "fabrication",
+      "why": "Visual geometry can become candidate parts, assemblies, dimensions and manufacturing plans."
+    },
+    {
+      "from": "materials",
+      "to": "fabrication",
+      "why": "Material composition and processing determine feasible parts, interfaces and manufacturing routes."
+    },
+    {
+      "from": "spatial-worlds",
+      "to": "mathematics-physics",
+      "why": "Worlds connect geometry, fields, fluids, motion, light, acoustics and environmental dynamics."
+    },
+    {
+      "from": "spatial-worlds",
+      "to": "materials",
+      "why": "Every environment and object has material composition, structure and physical properties."
+    },
+    {
+      "from": "eisiau",
+      "to": "biology",
+      "why": "Living beings, morphology, regeneration and non-harmful environments connect to biological systems."
+    },
+    {
+      "from": "eisiau",
+      "to": "spatial-worlds",
+      "why": "EISIAU environments, portals, spaces and travel concepts connect to spatial modeling."
+    }
+  ],
+  "sourceDocuments": [
+    "docs/COOKAKA-4000-UNIVERSAL-ANALYZER.md",
+    "docs/UNIVERSAL-EVERYTHING-ANALYZER.md",
+    "docs/VISUAL-INTELLIGENCE-PIPELINE.md",
+    "docs/VISUAL-REPRESENTATION-FIELD.md",
+    "docs/EISIAU-CAPABILITY-MAP.md",
+    "docs/FULL-SCOPE-BUILD-ROADMAP.md",
+    "docs/CONNECTED-CREATION-SYSTEM.md",
+    "WHOLE-BIOLOGICAL-CONFIGURATION.md"
+  ],
+  "growthRules": [
+    "New knowledge is stored as reusable concepts, methods, equations, models, observations, designs or connections, not only as chat transcripts.",
+    "Every entry records its source and information state when available.",
+    "Keep alternative explanations and conflicting evidence visible.",
+    "Automatically connect new entries to relevant existing concepts; never force a fixed subject taxonomy.",
+    "The user should not need to supply specialist vocabulary: infer candidate concepts from ordinary-language descriptions and visuals, then make uncertainty visible.",
+    "Do not silently convert a hypothesis, desired capability or simulation into an established physical result."
+  ]
+}

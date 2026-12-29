@@ -1,8 +1,8 @@
 {
   "id": "one-swoop-knowledge-field",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "ONE-SWOOP Accumulated Knowledge Field",
-  "description": "A structured, expandable knowledge corpus for the universal Analyzer and connected creation field. Entries are reusable starting knowledge, not a ceiling on what COOKAKA may discover or connect.",
+  "description": "An expanding explicit-entity knowledge corpus. Every named concept, mechanism, equation, particle, molecule, model, material, and mathematical object is individually represented and cross-linked. Domain labels are only navigation lenses; they do not limit what may be added.",
   "principles": [
     {
       "id": "open-subject-universe",
@@ -520,6 +520,46 @@
       "from": "eisiau",
       "to": "spatial-worlds",
       "why": "EISIAU environments, portals, spaces and travel concepts connect to spatial modeling."
+    },
+    {
+      "from": "interleukin-13",
+      "to": "interleukin-receptor-signaling",
+      "why": "IL-13 receptor assembly, JAK/STAT signaling and downstream epithelial gene regulation are explicit molecular links."
+    },
+    {
+      "from": "interleukin-13",
+      "to": "epithelial-barrier",
+      "why": "IL-13 can alter epithelial differentiation, barrier function, mucus and tissue remodeling."
+    },
+    {
+      "from": "eigenvalue-problem",
+      "to": "thin-shell-formalism",
+      "why": "Eigenmode and perturbation methods can analyze stability of a specified shell model; this is a mathematical application, not an identity."
+    },
+    {
+      "from": "gluon",
+      "to": "glueball",
+      "why": "Glueball candidates arise from gluonic field self-interactions in QCD."
+    },
+    {
+      "from": "isotope",
+      "to": "muon",
+      "why": "Muon interactions and muon-based methods can probe material and nuclear composition in specific experimental contexts."
+    },
+    {
+      "from": "morris-thorne-wormhole",
+      "to": "thin-shell-formalism",
+      "why": "Thin-shell junction conditions can construct idealized wormhole shells by matching spacetime geometries."
+    },
+    {
+      "from": "casimir-effect",
+      "to": "quantum-energy-inequalities",
+      "why": "Boundary-modified vacuum states and averaged energy constraints are related but not interchangeable."
+    },
+    {
+      "from": "five-dimensional-curvature",
+      "to": "morris-thorne-wormhole",
+      "why": "Higher-dimensional extensions can alter the geometric model and its effective lower-dimensional description."
     }
   ],
   "sourceDocuments": [
@@ -539,5 +579,1117 @@
     "Automatically connect new entries to relevant existing concepts; never force a fixed subject taxonomy.",
     "The user should not need to supply specialist vocabulary: infer candidate concepts from ordinary-language descriptions and visuals, then make uncertainty visible.",
     "Do not silently convert a hypothesis, desired capability or simulation into an established physical result."
-  ]
+  ],
+  "entityRecords": [
+    {
+      "id": "interleukin-1-alpha",
+      "name": "Interleukin-1 alpha",
+      "aliases": [
+        "IL-1α",
+        "IL1A"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Pro-inflammatory cytokine involved in innate immune signaling and tissue responses.",
+      "connections": [
+        "interleukin-1-beta",
+        "interleukin-1-receptor-antagonist",
+        "inflammation",
+        "tissue-remodeling"
+      ]
+    },
+    {
+      "id": "interleukin-1-beta",
+      "name": "Interleukin-1 beta",
+      "aliases": [
+        "IL-1β",
+        "IL1B"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Inflammatory cytokine; synthesized as a precursor and processed to its active form.",
+      "connections": [
+        "interleukin-1-alpha",
+        "inflammasome",
+        "interleukin-1-receptor-antagonist",
+        "inflammation"
+      ]
+    },
+    {
+      "id": "interleukin-1ra",
+      "name": "Interleukin-1 receptor antagonist",
+      "aliases": [
+        "IL-1Ra",
+        "IL1RN"
+      ],
+      "kind": "cytokine receptor antagonist",
+      "status": "established biological entity",
+      "detail": "Endogenous antagonist of IL-1 receptor signaling.",
+      "connections": [
+        "interleukin-1-alpha",
+        "interleukin-1-beta",
+        "IL1R1"
+      ]
+    },
+    {
+      "id": "interleukin-2",
+      "name": "Interleukin-2",
+      "aliases": [
+        "IL-2"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Regulates T-cell expansion, survival and immune-cell function.",
+      "connections": [
+        "IL2RA",
+        "JAK1",
+        "JAK3",
+        "STAT5"
+      ]
+    },
+    {
+      "id": "interleukin-3",
+      "name": "Interleukin-3",
+      "aliases": [
+        "IL-3"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Hematopoietic growth factor affecting multiple blood-cell progenitor populations."
+    },
+    {
+      "id": "interleukin-4",
+      "name": "Interleukin-4",
+      "aliases": [
+        "IL-4"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Type-2 immune signaling cytokine; signals through receptor complexes involving IL4R and STAT6.",
+      "connections": [
+        "IL4RA",
+        "JAK1",
+        "JAK3",
+        "STAT6",
+        "interleukin-13"
+      ]
+    },
+    {
+      "id": "interleukin-5",
+      "name": "Interleukin-5",
+      "aliases": [
+        "IL-5"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Important in eosinophil development, activation and survival."
+    },
+    {
+      "id": "interleukin-6",
+      "name": "Interleukin-6",
+      "aliases": [
+        "IL-6"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Pleiotropic cytokine involved in acute-phase responses, immune regulation and tissue signaling.",
+      "connections": [
+        "IL6R",
+        "gp130",
+        "JAK",
+        "STAT3"
+      ]
+    },
+    {
+      "id": "interleukin-7",
+      "name": "Interleukin-7",
+      "aliases": [
+        "IL-7"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Supports lymphocyte development and homeostasis."
+    },
+    {
+      "id": "interleukin-8",
+      "name": "Interleukin-8",
+      "aliases": [
+        "IL-8",
+        "CXCL8"
+      ],
+      "kind": "chemokine",
+      "status": "established biological entity",
+      "detail": "Chemokine directing neutrophil recruitment and activation."
+    },
+    {
+      "id": "interleukin-9",
+      "name": "Interleukin-9",
+      "aliases": [
+        "IL-9"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Cytokine involved in immune-cell and barrier-tissue responses."
+    },
+    {
+      "id": "interleukin-10",
+      "name": "Interleukin-10",
+      "aliases": [
+        "IL-10"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Immunoregulatory cytokine that can limit inflammatory responses."
+    },
+    {
+      "id": "interleukin-11",
+      "name": "Interleukin-11",
+      "aliases": [
+        "IL-11"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-6-family cytokine with roles in stromal, epithelial and tissue responses."
+    },
+    {
+      "id": "interleukin-12",
+      "name": "Interleukin-12",
+      "aliases": [
+        "IL-12",
+        "IL-12p70"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Heterodimeric cytokine promoting type-1 immune responses."
+    },
+    {
+      "id": "interleukin-13",
+      "name": "Interleukin-13",
+      "aliases": [
+        "IL-13",
+        "IL13"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Type-2 cytokine acting through IL13RA1/IL4RA receptor complexes and STAT6; associated with epithelial signaling, mucus production, barrier changes, smooth-muscle responses and tissue remodeling.",
+      "connections": [
+        "IL13RA1",
+        "IL13RA2",
+        "IL4RA",
+        "JAK1",
+        "TYK2",
+        "STAT6",
+        "interleukin-4",
+        "epithelial-barrier",
+        "mucus-production",
+        "tissue-remodeling"
+      ]
+    },
+    {
+      "id": "interleukin-14",
+      "name": "Interleukin-14",
+      "aliases": [
+        "IL-14"
+      ],
+      "kind": "historical cytokine designation",
+      "status": "historical/less commonly used designation",
+      "detail": "Retain historical naming and source context; do not assume equivalence to a currently recognized cytokine gene without checking."
+    },
+    {
+      "id": "interleukin-15",
+      "name": "Interleukin-15",
+      "aliases": [
+        "IL-15"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Supports NK-cell and memory CD8 T-cell biology; often presented through IL-15 receptor alpha."
+    },
+    {
+      "id": "interleukin-16",
+      "name": "Interleukin-16",
+      "aliases": [
+        "IL-16"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Immunomodulatory cytokine with chemotactic activity, including for CD4-expressing cells."
+    },
+    {
+      "id": "interleukin-17-group",
+      "name": "Interleukin-17 group",
+      "aliases": [
+        "IL-17A",
+        "IL-17B",
+        "IL-17C",
+        "IL-17D",
+        "IL-17E",
+        "IL-25",
+        "IL-17F"
+      ],
+      "kind": "cytokine group",
+      "status": "established biological entities",
+      "detail": "Related cytokines with distinct receptor usage and roles in barrier defense, neutrophilic inflammation and tissue signaling.",
+      "connections": [
+        "IL17RA",
+        "IL17RC",
+        "epithelial-barrier",
+        "neutrophils"
+      ]
+    },
+    {
+      "id": "interleukin-18",
+      "name": "Interleukin-18",
+      "aliases": [
+        "IL-18"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-1-family cytokine involved in inflammatory and interferon-gamma-associated responses."
+    },
+    {
+      "id": "interleukin-19",
+      "name": "Interleukin-19",
+      "aliases": [
+        "IL-19"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-10-family cytokine associated with type-2 immune and epithelial signaling."
+    },
+    {
+      "id": "interleukin-20",
+      "name": "Interleukin-20",
+      "aliases": [
+        "IL-20"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-10-family cytokine with epithelial and inflammatory signaling roles."
+    },
+    {
+      "id": "interleukin-21",
+      "name": "Interleukin-21",
+      "aliases": [
+        "IL-21"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Regulates B-cell, T-cell and other immune-cell functions."
+    },
+    {
+      "id": "interleukin-22",
+      "name": "Interleukin-22",
+      "aliases": [
+        "IL-22"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Acts on epithelial and other non-hematopoietic cells; affects barrier defense, antimicrobial programs and tissue repair."
+    },
+    {
+      "id": "interleukin-23",
+      "name": "Interleukin-23",
+      "aliases": [
+        "IL-23",
+        "IL23A/IL12B"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Heterodimeric cytokine supporting IL-17-associated immune programs."
+    },
+    {
+      "id": "interleukin-24",
+      "name": "Interleukin-24",
+      "aliases": [
+        "IL-24"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-10-family cytokine with immune and tissue-context-dependent signaling."
+    },
+    {
+      "id": "interleukin-25",
+      "name": "Interleukin-25",
+      "aliases": [
+        "IL-25",
+        "IL-17E"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Type-2 immune signaling cytokine."
+    },
+    {
+      "id": "interleukin-26",
+      "name": "Interleukin-26",
+      "aliases": [
+        "IL-26"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Cytokine with immune and epithelial effects; can interact with extracellular nucleic acids."
+    },
+    {
+      "id": "interleukin-27",
+      "name": "Interleukin-27",
+      "aliases": [
+        "IL-27"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Heterodimeric cytokine with context-dependent pro- and anti-inflammatory functions."
+    },
+    {
+      "id": "interleukin-28a",
+      "name": "Interleukin-28A",
+      "aliases": [
+        "IL-28A",
+        "IFN-λ2"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Type III interferon; historical interleukin designation."
+    },
+    {
+      "id": "interleukin-28b",
+      "name": "Interleukin-28B",
+      "aliases": [
+        "IL-28B",
+        "IFN-λ3"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Type III interferon; historical interleukin designation."
+    },
+    {
+      "id": "interleukin-29",
+      "name": "Interleukin-29",
+      "aliases": [
+        "IL-29",
+        "IFN-λ1"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Type III interferon; historical interleukin designation."
+    },
+    {
+      "id": "interleukin-30",
+      "name": "Interleukin-30",
+      "aliases": [
+        "IL-30",
+        "IL27p28"
+      ],
+      "kind": "cytokine subunit designation",
+      "status": "context-dependent naming",
+      "detail": "Often refers to the p28 subunit of IL-27; preserve molecular context rather than treating every label as an independent cytokine."
+    },
+    {
+      "id": "interleukin-31",
+      "name": "Interleukin-31",
+      "aliases": [
+        "IL-31"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Cytokine signaling through IL31RA/OSMR; associated with sensory-neural and epithelial/skin signaling."
+    },
+    {
+      "id": "interleukin-32",
+      "name": "Interleukin-32",
+      "aliases": [
+        "IL-32"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Inflammatory cytokine with multiple isoforms."
+    },
+    {
+      "id": "interleukin-33",
+      "name": "Interleukin-33",
+      "aliases": [
+        "IL-33"
+      ],
+      "kind": "alarmin cytokine",
+      "status": "established biological entity",
+      "detail": "IL-1-family nuclear-associated alarmin signaling through ST2/IL1RL1; involved in type-2 immune responses and tissue repair contexts."
+    },
+    {
+      "id": "interleukin-34",
+      "name": "Interleukin-34",
+      "aliases": [
+        "IL-34"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "CSF1 receptor ligand supporting monocyte/macrophage-lineage cells."
+    },
+    {
+      "id": "interleukin-35",
+      "name": "Interleukin-35",
+      "aliases": [
+        "IL-35",
+        "IL12A/EBI3"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "Regulatory IL-12-family cytokine."
+    },
+    {
+      "id": "interleukin-36-alpha",
+      "name": "Interleukin-36 alpha",
+      "aliases": [
+        "IL-36α",
+        "IL36A"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-1-family cytokine active in epithelial and inflammatory signaling."
+    },
+    {
+      "id": "interleukin-36-beta",
+      "name": "Interleukin-36 beta",
+      "aliases": [
+        "IL-36β",
+        "IL36B"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-1-family cytokine active in epithelial and inflammatory signaling."
+    },
+    {
+      "id": "interleukin-36-gamma",
+      "name": "Interleukin-36 gamma",
+      "aliases": [
+        "IL-36γ",
+        "IL36G"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-1-family cytokine active in epithelial and inflammatory signaling."
+    },
+    {
+      "id": "interleukin-37",
+      "name": "Interleukin-37",
+      "aliases": [
+        "IL-37",
+        "IL37"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-1-family cytokine with immunoregulatory and inflammation-limiting activity."
+    },
+    {
+      "id": "interleukin-38",
+      "name": "Interleukin-38",
+      "aliases": [
+        "IL-38",
+        "IL1F10"
+      ],
+      "kind": "cytokine",
+      "status": "established biological entity",
+      "detail": "IL-1-family cytokine with immunoregulatory activity."
+    },
+    {
+      "id": "interleukin-39",
+      "name": "Interleukin-39",
+      "aliases": [
+        "IL-39",
+        "IL23A/EBI3"
+      ],
+      "kind": "reported candidate cytokine designation",
+      "status": "proposed/contested; species and evidence dependent",
+      "detail": "Retain as a reported candidate designation with evidence and species context; do not silently equate its status with established interleukins."
+    },
+    {
+      "id": "interleukin-40",
+      "name": "Interleukin-40",
+      "aliases": [
+        "IL-40",
+        "C17orf99"
+      ],
+      "kind": "cytokine designation",
+      "status": "reported biological entity; evidence base developing",
+      "detail": "Reported cytokine designation associated with B-cell biology; preserve the source and evidence level."
+    },
+    {
+      "id": "eigenvalue-problem",
+      "name": "Eigenvalue problem",
+      "aliases": [
+        "A v = λ v",
+        "eigenvalues",
+        "eigenvectors",
+        "spectrum"
+      ],
+      "kind": "mathematical relation",
+      "status": "established mathematics",
+      "detail": "For a linear operator A, a nonzero vector v satisfying Av=λv is an eigenvector with eigenvalue λ. Eigenstructure describes invariant directions, modes, stability, resonance and dimensional reduction.",
+      "equations": [
+        "A v = λ v"
+      ],
+      "connections": [
+        "spectral-theory",
+        "jacobian-stability",
+        "pde-eigenmodes",
+        "vibration-modes",
+        "quantum-observables"
+      ]
+    },
+    {
+      "id": "jacobian-perturbation",
+      "name": "Jacobian perturbation dynamics",
+      "aliases": [
+        "dδx/dt = Jδx",
+        "linear stability"
+      ],
+      "kind": "dynamical-systems relation",
+      "status": "established mathematics",
+      "detail": "Linearization near a state uses the Jacobian J; eigenvalues characterize local perturbation growth, decay or oscillation.",
+      "equations": [
+        "d(δx)/dt = J δx"
+      ],
+      "connections": [
+        "eigenvalue-problem",
+        "stability-analysis",
+        "bifurcation-theory"
+      ]
+    },
+    {
+      "id": "thin-shell-formalism",
+      "name": "Thin-shell formalism",
+      "aliases": [
+        "thin shell",
+        "surface layer",
+        "Israel junction"
+      ],
+      "kind": "geometric and gravitational formalism",
+      "status": "established mathematical formalism; applications depend on model",
+      "detail": "Describes a hypersurface layer separating spacetime regions through induced geometry and jumps in extrinsic curvature. Related interface mathematics can also inspire models of membranes, coatings, layered composites and tissue/material boundaries, without implying those systems obey gravitational junction equations.",
+      "equations": [
+        "[K_ij] - h_ij[K] = -8πG S_ij"
+      ],
+      "connections": [
+        "induced-metric",
+        "extrinsic-curvature",
+        "surface-stress-energy",
+        "membranes",
+        "layered-materials"
+      ]
+    },
+    {
+      "id": "induced-metric",
+      "name": "Induced metric",
+      "aliases": [
+        "h_ij"
+      ],
+      "kind": "differential geometry",
+      "status": "established mathematics",
+      "detail": "Metric geometry inherited by a hypersurface embedded in a higher-dimensional space.",
+      "connections": [
+        "thin-shell-formalism",
+        "extrinsic-curvature",
+        "hypersurface-geometry"
+      ]
+    },
+    {
+      "id": "extrinsic-curvature",
+      "name": "Extrinsic curvature",
+      "aliases": [
+        "K_ij"
+      ],
+      "kind": "differential geometry",
+      "status": "established mathematics",
+      "detail": "Describes how an embedded hypersurface bends within its surrounding space; jumps across a shell enter junction conditions.",
+      "connections": [
+        "thin-shell-formalism",
+        "induced-metric",
+        "israel-junction-conditions"
+      ]
+    },
+    {
+      "id": "surface-stress-energy",
+      "name": "Surface stress-energy tensor",
+      "aliases": [
+        "S_ij"
+      ],
+      "kind": "relativistic field quantity",
+      "status": "established mathematical construct",
+      "detail": "Encodes energy and stresses localized on an idealized thin hypersurface.",
+      "connections": [
+        "thin-shell-formalism",
+        "israel-junction-conditions"
+      ]
+    },
+    {
+      "id": "muon",
+      "name": "Muon",
+      "aliases": [
+        "μ−",
+        "μ+",
+        "muons"
+      ],
+      "kind": "elementary lepton",
+      "status": "established particle",
+      "detail": "Second-generation charged lepton with mass much greater than the electron and a finite lifetime; muons interact electromagnetically and weakly and are useful in particle, material and imaging research.",
+      "connections": [
+        "muon-tomography",
+        "weak-interaction",
+        "lepton-family",
+        "cosmic-ray-showers"
+      ]
+    },
+    {
+      "id": "gluon",
+      "name": "Gluon",
+      "aliases": [
+        "g",
+        "gluons"
+      ],
+      "kind": "gauge boson",
+      "status": "established particle",
+      "detail": "Massless gauge boson of quantum chromodynamics carrying color charge and mediating the strong interaction; gluon self-interactions are central to QCD.",
+      "connections": [
+        "quantum-chromodynamics",
+        "glueball",
+        "quark",
+        "hadron",
+        "strong-interaction"
+      ]
+    },
+    {
+      "id": "glueball",
+      "name": "Glueball",
+      "aliases": [
+        "gluonic bound state",
+        "glueballs"
+      ],
+      "kind": "QCD bound-state candidate",
+      "status": "predicted by QCD; experimental identification remains unsettled",
+      "detail": "A color-neutral hadronic state whose constituents are gluonic fields rather than valence quarks in the simplest description. Track candidate resonances, quantum numbers JPC, mixing with quark-antiquark mesons, production and decay channels, lattice-QCD predictions and experimental uncertainty separately.",
+      "connections": [
+        "gluon",
+        "quantum-chromodynamics",
+        "lattice-qcd",
+        "hadron-spectroscopy",
+        "meson-mixing"
+      ]
+    },
+    {
+      "id": "quantum-chromodynamics",
+      "name": "Quantum chromodynamics",
+      "aliases": [
+        "QCD",
+        "strong interaction"
+      ],
+      "kind": "quantum field theory",
+      "status": "established theory",
+      "detail": "Non-Abelian SU(3) gauge theory of quarks and gluons; includes color charge, confinement, asymptotic freedom, gluon self-coupling, hadrons and nonperturbative bound states.",
+      "connections": [
+        "gluon",
+        "glueball",
+        "quark",
+        "hadron",
+        "lattice-qcd",
+        "strong-interaction"
+      ]
+    },
+    {
+      "id": "positron",
+      "name": "Positron",
+      "aliases": [
+        "e+",
+        "antielectron",
+        "positrons"
+      ],
+      "kind": "antiparticle",
+      "status": "established particle",
+      "detail": "Electron's antiparticle, with the same rest mass and opposite electric charge; distinguish antimatter from negative mass or negative energy density.",
+      "connections": [
+        "electron",
+        "antimatter",
+        "pair-production",
+        "annihilation"
+      ]
+    },
+    {
+      "id": "isotope",
+      "name": "Isotope",
+      "aliases": [
+        "isotopes",
+        "nuclide"
+      ],
+      "kind": "nuclear species",
+      "status": "established physical entity",
+      "detail": "A nuclide specified by proton number Z and neutron number N (mass number A=Z+N); track nuclear binding energy, stability, decay modes, spin, abundance, half-life, reaction channels and isotope-specific chemistry.",
+      "equations": [
+        "A = Z + N"
+      ],
+      "connections": [
+        "nuclear-binding-energy",
+        "radioactive-decay",
+        "isotope-ratio",
+        "nuclear-reaction",
+        "mass-spectrometry"
+      ]
+    },
+    {
+      "id": "morris-thorne-wormhole",
+      "name": "Morris–Thorne traversable wormhole",
+      "aliases": [
+        "wormhole metric",
+        "shape function b(r)",
+        "redshift function Φ(r)"
+      ],
+      "kind": "spacetime geometry model",
+      "status": "theoretical spacetime solution; physical realization unknown",
+      "detail": "Static spherically symmetric wormhole geometry parameterized by redshift function Φ(r) and shape function b(r). At throat r0, b(r0)=r0; flaring-out requires b'(r0)<1 under the usual construction. Track energy conditions and model assumptions.",
+      "equations": [
+        "ds² = -e^(2Φ(r))c²dt² + dr²/(1-b(r)/r) + r²dΩ²",
+        "b(r0)=r0",
+        "b'(r0)<1"
+      ],
+      "connections": [
+        "null-energy-condition",
+        "exotic-matter",
+        "geodesics",
+        "tidal-tensors",
+        "thin-shell-formalism"
+      ]
+    },
+    {
+      "id": "alcubierre-metric",
+      "name": "Alcubierre warp metric",
+      "aliases": [
+        "warp bubble",
+        "warp drive metric"
+      ],
+      "kind": "spacetime geometry model",
+      "status": "theoretical metric; physical feasibility unresolved",
+      "detail": "A spacetime metric describing a localized moving geometry through a shape function and bubble velocity; does not by itself supply a realizable drive or solve energy-condition constraints.",
+      "equations": [
+        "ds² = -c²dt² + [dx - v_s f(r_s)dt]² + dy² + dz²"
+      ],
+      "connections": [
+        "general-relativity",
+        "exotic-matter",
+        "energy-conditions",
+        "spacetime-curvature"
+      ]
+    },
+    {
+      "id": "einstein-field-equation",
+      "name": "Einstein field equations",
+      "aliases": [
+        "Gμν + Λgμν = (8πG/c⁴)Tμν"
+      ],
+      "kind": "general relativity equation",
+      "status": "established physical theory",
+      "detail": "Relates spacetime curvature to stress-energy and cosmological constant.",
+      "equations": [
+        "G_μν + Λg_μν = (8πG/c⁴)T_μν"
+      ],
+      "connections": [
+        "stress-energy-tensor",
+        "spacetime-curvature",
+        "geodesics",
+        "wormhole-metrics"
+      ]
+    },
+    {
+      "id": "casimir-effect",
+      "name": "Casimir effect",
+      "aliases": [
+        "Casimir vacuum",
+        "Casimir force"
+      ],
+      "kind": "quantum field phenomenon",
+      "status": "experimentally established effect",
+      "detail": "Force between suitably configured boundaries associated with changes in quantum-field mode structure; distinguish measured Casimir forces from claims about arbitrary usable negative energy.",
+      "connections": [
+        "quantum-field-theory",
+        "vacuum-states",
+        "boundary-conditions",
+        "quantum-energy-inequalities"
+      ]
+    },
+    {
+      "id": "squeezed-states",
+      "name": "Squeezed quantum states",
+      "aliases": [
+        "squeezed vacuum"
+      ],
+      "kind": "quantum state",
+      "status": "established quantum phenomenon",
+      "detail": "States with reduced fluctuations in one quadrature at the expense of increased fluctuations in a conjugate quadrature; relevant to quantum optics, precision measurement and local energy-density discussions.",
+      "connections": [
+        "quantum-optics",
+        "vacuum-fluctuations",
+        "quantum-energy-inequalities"
+      ]
+    },
+    {
+      "id": "negative-temperature",
+      "name": "Negative thermodynamic temperature",
+      "aliases": [
+        "T < 0"
+      ],
+      "kind": "thermodynamic state",
+      "status": "established for bounded-energy systems with population inversion",
+      "detail": "A negative temperature occurs in systems whose entropy decreases with increasing energy over a bounded spectrum; it is hotter than any positive temperature on the thermodynamic scale. It is not negative energy or negative mass.",
+      "connections": [
+        "population-inversion",
+        "spin-systems",
+        "statistical-mechanics"
+      ]
+    },
+    {
+      "id": "quantum-energy-inequalities",
+      "name": "Quantum energy inequalities",
+      "aliases": [
+        "QEI"
+      ],
+      "kind": "quantum field constraint",
+      "status": "established theoretical results with model-dependent scope",
+      "detail": "Bounds on suitably averaged negative energy densities in specified quantum field settings; distinguish these bounds from unrestricted claims about arbitrary negative energy.",
+      "connections": [
+        "casimir-effect",
+        "squeezed-states",
+        "negative-energy-density",
+        "wormhole-metrics"
+      ]
+    },
+    {
+      "id": "five-dimensional-curvature",
+      "name": "Five-dimensional curvature",
+      "aliases": [
+        "5D geometry",
+        "higher-dimensional curvature"
+      ],
+      "kind": "higher-dimensional geometry",
+      "status": "mathematical model space; physical interpretation model-dependent",
+      "detail": "Curvature and geodesic structure in five-dimensional geometries, including extra-dimensional metrics and their induced four-dimensional behavior.",
+      "connections": [
+        "kaluza-klein-theory",
+        "string-theory",
+        "geodesics",
+        "wormhole-metrics"
+      ]
+    },
+    {
+      "id": "kaluza-klein-theory",
+      "name": "Kaluza–Klein theory",
+      "aliases": [
+        "extra dimensions"
+      ],
+      "kind": "higher-dimensional field theory",
+      "status": "theoretical framework",
+      "detail": "Relates higher-dimensional geometry to lower-dimensional fields under dimensional reduction and compactification assumptions.",
+      "connections": [
+        "five-dimensional-curvature",
+        "electromagnetism",
+        "general-relativity"
+      ]
+    },
+    {
+      "id": "riemannian-geometry",
+      "name": "Riemannian geometry",
+      "aliases": [
+        "metric tensor",
+        "curvature tensor",
+        "geodesic"
+      ],
+      "kind": "differential geometry",
+      "status": "established mathematics",
+      "detail": "Studies smooth manifolds equipped with positive-definite metrics, including distance, geodesics, curvature, volume and tensor operations; Lorentzian geometry is used for spacetime.",
+      "connections": [
+        "metric-tensor",
+        "curvature-tensor",
+        "geodesic-equation",
+        "eigenvalue-problem"
+      ]
+    },
+    {
+      "id": "metric-tensor",
+      "name": "Metric tensor",
+      "aliases": [
+        "g_μν",
+        "g_ij"
+      ],
+      "kind": "geometric object",
+      "status": "established mathematics",
+      "detail": "Encodes inner products, lengths, angles and causal structure depending on signature.",
+      "connections": [
+        "riemannian-geometry",
+        "curvature-tensor",
+        "geodesic-equation"
+      ]
+    },
+    {
+      "id": "curvature-tensor",
+      "name": "Riemann curvature tensor",
+      "aliases": [
+        "Riemann tensor",
+        "R_abcd"
+      ],
+      "kind": "geometric tensor",
+      "status": "established mathematics",
+      "detail": "Encodes intrinsic curvature and parallel-transport effects; contractions yield Ricci tensor and scalar curvature.",
+      "connections": [
+        "metric-tensor",
+        "ricci-tensor",
+        "einstein-field-equation"
+      ]
+    },
+    {
+      "id": "geodesic-equation",
+      "name": "Geodesic equation",
+      "aliases": [
+        "geodesics"
+      ],
+      "kind": "differential equation",
+      "status": "established mathematics",
+      "detail": "Describes locally straightest paths with respect to a connection; in spacetime, free-fall trajectories follow timelike geodesics under ideal conditions.",
+      "equations": [
+        "d²x^μ/dτ² + Γ^μ_αβ (dx^α/dτ)(dx^β/dτ) = 0"
+      ],
+      "connections": [
+        "metric-tensor",
+        "christoffel-symbols",
+        "curvature-tensor"
+      ]
+    },
+    {
+      "id": "neutrino",
+      "name": "Neutrino",
+      "aliases": [
+        "νe",
+        "νμ",
+        "ντ"
+      ],
+      "kind": "elementary lepton",
+      "status": "established particle",
+      "detail": "Electrically neutral lepton with flavor mixing and oscillation; include mass ordering, mixing angles, CP phase and detection channels."
+    },
+    {
+      "id": "quark",
+      "name": "Quark",
+      "aliases": [
+        "up",
+        "down",
+        "charm",
+        "strange",
+        "top",
+        "bottom"
+      ],
+      "kind": "elementary fermion",
+      "status": "established particle",
+      "detail": "Spin-1/2 constituents carrying color charge; six flavors with distinct masses and quantum numbers.",
+      "connections": [
+        "gluon",
+        "quantum-chromodynamics",
+        "hadron",
+        "isotope"
+      ]
+    },
+    {
+      "id": "hadron",
+      "name": "Hadron",
+      "aliases": [
+        "baryon",
+        "meson"
+      ],
+      "kind": "composite particle",
+      "status": "established particle class",
+      "detail": "Color-neutral composite states of quarks and gluons; includes baryons and mesons.",
+      "connections": [
+        "quark",
+        "gluon",
+        "glueball",
+        "nuclear-matter"
+      ]
+    },
+    {
+      "id": "interleukin-receptor-signaling",
+      "name": "Interleukin receptor and JAK–STAT signaling",
+      "aliases": [
+        "JAK/STAT",
+        "STAT6",
+        "IL13RA1",
+        "IL13RA2",
+        "IL4RA"
+      ],
+      "kind": "molecular signaling network",
+      "status": "established pathway components; context-dependent network behavior",
+      "detail": "Represent receptor subunits, ligand binding, receptor assembly, kinase activation, STAT phosphorylation, nuclear translocation, target-gene regulation, feedback and cell-type specificity as explicit nodes and directed interactions.",
+      "connections": [
+        "interleukin-13",
+        "interleukin-4",
+        "JAK1",
+        "TYK2",
+        "STAT6",
+        "epithelial-barrier"
+      ]
+    },
+    {
+      "id": "israel-junction-conditions",
+      "name": "Israel junction conditions",
+      "aliases": [
+        "Lanczos equations",
+        "thin-shell junction equations"
+      ],
+      "kind": "general-relativistic boundary equations",
+      "status": "established mathematical formalism",
+      "detail": "Relate the jump in extrinsic curvature across a hypersurface to its surface stress-energy tensor.",
+      "equations": [
+        "[K_ij] - h_ij[K] = -8πG S_ij"
+      ],
+      "connections": [
+        "thin-shell-formalism",
+        "induced-metric",
+        "extrinsic-curvature",
+        "surface-stress-energy"
+      ]
+    }
+  ],
+  "expansionPolicy": {
+    "principle": "The corpus is not bounded by these entries or by conventional discipline labels.",
+    "entityFirst": true,
+    "requiredFields": [
+      "id",
+      "name",
+      "aliases",
+      "kind",
+      "status",
+      "detail",
+      "connections"
+    ],
+    "optionalFields": [
+      "equations",
+      "parameters",
+      "units",
+      "methods",
+      "observables",
+      "scales",
+      "sources",
+      "assumptions",
+      "uncertainty",
+      "derivation",
+      "visualizations",
+      "relatedEntities"
+    ],
+    "informationStates": [
+      "observed",
+      "measured",
+      "calculated",
+      "derived",
+      "established-theory",
+      "candidate",
+      "hypothesis",
+      "speculative-model",
+      "design-target",
+      "unknown",
+      "disputed",
+      "historical-designation"
+    ],
+    "rule": "Never flatten distinct entities into one generic heading. Preserve each name, mechanism, equation, variant, source, information state, and its connections. Add newly encountered entities without requiring the user to supply vocabulary."
+  }
 }

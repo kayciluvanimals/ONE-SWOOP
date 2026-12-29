@@ -34,7 +34,8 @@ function scan(){
  const visible=[...document.querySelectorAll('h1,h2,h3,h4,p,label,button,[aria-label],.card,.creation-tile,.studio-launch,.item')].filter(el=>el.offsetParent!==null);
  const inputs=[...document.querySelectorAll('input:not([type=file]),textarea,select')].filter(el=>el.offsetParent!==null).map(el=>el.value||el.placeholder||el.getAttribute('aria-label')||'');
  const text=visible.map(el=>(el.innerText||el.getAttribute('aria-label')||'').trim()).join(' ')+' '+inputs.join(' ')+' '+stored;
- const corpusText=state.knowledge?state.knowledge.domains.map(d=>[d.name,d.summary,...d.concepts,...d.methods].join(' ')).join(' '):'';\n const tokens=new Set(words(text+' '+corpusText));const scores={};
+ const corpusText=state.knowledge?state.knowledge.domains.map(d=>[d.name,d.summary,...d.concepts,...d.methods].join(' ')).join(' '):'';
+ const tokens=new Set(words(text+' '+corpusText));const scores={};
  for(const [topic,terms] of Object.entries(vocab)){scores[topic]=terms.reduce((n,t)=>n+(tokens.has(t)?1:0),0)}
  const topics=Object.entries(scores).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
  const relations=links.filter(([a,b])=>topics.includes(a)&&topics.includes(b)).map(x=>x[2]);

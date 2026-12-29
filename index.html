@@ -84,6 +84,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.s
 .image-pin{position:absolute;transform:translate(-50%,-50%);width:27px;height:27px;border:2px solid #fff;border-radius:50%;background:#6d5bd0;color:white;font-weight:700;pointer-events:auto}
 .image-annotation-notes{display:grid;gap:7px;margin-top:10px}.image-annotation-notes textarea{min-height:78px}
 .artifact-media{display:block;width:100%;max-height:440px}.artifact-document{width:100%;height:560px;border:1px solid #35436f;border-radius:10px;background:white}.artifact-code{max-height:520px;overflow:auto;padding:14px;background:#080f25;color:#dce7ff;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.artifact-table{border-collapse:collapse;width:100%;font-size:12px}.artifact-table td,.artifact-table th{border:1px solid #35436f;padding:7px;text-align:left;max-width:220px;overflow-wrap:anywhere}.artifact-table th{background:#1b294b}
+
+/* Whole-field intelligence is embedded on every page, not opened as a separate tool. */
 </style>
 </head>
 <body><div class="shell">
@@ -421,4 +423,4 @@ function renderGlobal(){const q=document.getElementById('globalSearch').value.to
 document.addEventListener('input',e=>{if(e.target.id==='analyzerSearch'){const q=e.target.value.toLowerCase();document.getElementById('entityList').innerHTML=data.entities.filter(x=>(x.name+' '+x.type+' '+x.domain+' '+x.description).toLowerCase().includes(q)).map(item).join('')||'<div class="empty">No matches.</div>';document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openEntity(b.dataset.open)))}});
 counts();renderGlobal();render();
 })();
-</script></body></html>
+</script><script src="field-intelligence.js"></script></body></html>

@@ -423,4 +423,4 @@ function renderGlobal(){const q=document.getElementById('globalSearch').value.to
 document.addEventListener('input',e=>{if(e.target.id==='analyzerSearch'){const q=e.target.value.toLowerCase();document.getElementById('entityList').innerHTML=data.entities.filter(x=>(x.name+' '+x.type+' '+x.domain+' '+x.description).toLowerCase().includes(q)).map(item).join('')||'<div class="empty">No matches.</div>';document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openEntity(b.dataset.open)))}});
 counts();renderGlobal();render();
 })();
-</script><script src="creation-universe.js"></script><script src="field-intelligence.js"></script></body></html>
+</script><script src="creation-universe.js"></script><script src="field-intelligence.js"></script><script src="immaculate-ways-engine.js"></script></body></html>

@@ -22,10 +22,18 @@ document.head.append(style);
 const anchor=document.querySelector('.scene-hero,.hero,.visual-studio,.main')||document.body;
 anchor.parentNode.insertBefore(root,anchor);
 function words(text){return text.toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(Boolean)}
+function persistedContext(){
+ const records=[];
+ for(const key of ['one-swoop-creation-field-v1','one-swoop-creation-studio-v1']){
+  try{const raw=localStorage.getItem(key);if(!raw)continue;const obj=JSON.parse(raw);const visit=(v,path='')=>{if(!v)return;if(Array.isArray(v)){v.forEach((x,i)=>visit(x,path+'['+i+']'));return}if(typeof v==='object'){for(const [k,x] of Object.entries(v)){if(['image','preview','sketch','data','base64'].includes(k.toLowerCase()))continue;if(typeof x==='string'&&x.trim())records.push(x.slice(0,500));else if(typeof x==='object')visit(x,path+'.'+k)}}};visit(obj)}catch(e){}
+ }
+ return records.join(' ');
+}
 function scan(){
+ const stored=persistedContext();
  const visible=[...document.querySelectorAll('h1,h2,h3,h4,p,label,button,[aria-label],.card,.creation-tile,.studio-launch,.item')].filter(el=>el.offsetParent!==null);
  const inputs=[...document.querySelectorAll('input:not([type=file]),textarea,select')].filter(el=>el.offsetParent!==null).map(el=>el.value||el.placeholder||el.getAttribute('aria-label')||'');
- const text=visible.map(el=>(el.innerText||el.getAttribute('aria-label')||'').trim()).join(' ')+' '+inputs.join(' ');
+ const text=visible.map(el=>(el.innerText||el.getAttribute('aria-label')||'').trim()).join(' ')+' '+inputs.join(' ')+' '+stored;
  const tokens=new Set(words(text));const scores={};
  for(const [topic,terms] of Object.entries(vocab)){scores[topic]=terms.reduce((n,t)=>n+(tokens.has(t)?1:0),0)}
  const topics=Object.entries(scores).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
@@ -50,7 +58,7 @@ document.addEventListener('input',e=>{if(e.target.matches('input,textarea,select
 document.addEventListener('change',e=>{if(e.target.matches('input,textarea,select'))record('Workspace change',e.target.files?.length?e.target.files.length+' file(s) selected':e.target.value||e.target.tagName)});
 document.addEventListener('click',e=>{const el=e.target.closest('button,a,[role=button],[data-view],[data-page],[data-viewto]');if(el)record('Interaction',el.innerText||el.getAttribute('aria-label')||el.dataset.view||el.dataset.page||el.dataset.viewto||'visual control')});
 document.addEventListener('pointerup',e=>{if(e.target.matches('canvas,svg,.terrain-cell'))record('Visual edit','visual surface changed')});
-new MutationObserver(()=>{if(!scan.pending){scan.pending=true;requestAnimationFrame(()=>{scan.pending=false;scan()})}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-selected','class','hidden']});
+new MutationObserver(records=>{if(records.every(m=>root.contains(m.target)))return;if(!scan.pending){scan.pending=true;requestAnimationFrame(()=>{scan.pending=false;scan()})}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-selected','class','hidden']});
 window.ONE_SWOOOP_INTELLIGENCE={inspect:()=>({...state,relations:[...state.relations],topics:[...state.topics]}),refresh:scan,record};
 scan();
 })();

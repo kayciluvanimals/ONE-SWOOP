@@ -248,9 +248,9 @@ const inertiaY=mass===null?null:mass*(size.x*size.x+size.z*size.z)/12;
 const inertiaZ=mass===null?null:mass*(size.x*size.x+size.y*size.y)/12;
 const meanInertia=mass===null?null:(inertiaX+inertiaY+inertiaZ)/3;
 const radiusGyration=mass===null?null:Math.sqrt(meanInertia/Math.max(mass,.000001));
-const body=physicsBodies.get(selected),velocity=body?body.velocity:new CANNON.Vec3(),angular=body?body.angularVelocity:new CANNON.Vec3();
+const body=physicsBodies.get(selected),sleeping=!!body&&body.sleepState===CANNON.Body.SLEEPING,velocity=body?(sleeping?new CANNON.Vec3():body.velocity):new CANNON.Vec3(),angular=body?(sleeping?new CANNON.Vec3():body.angularVelocity):new CANNON.Vec3();
 const speed=Math.sqrt(velocity.x**2+velocity.y**2+velocity.z**2),angularSpeed=Math.sqrt(angular.x**2+angular.y**2+angular.z**2);
-const momentum=mass===null?null:mass*speed,kineticEnergy=mass===null?null:.5*mass*speed*speed;
+const motionMass=body?body.mass:mass,momentum=motionMass===null?null:motionMass*speed,kineticEnergy=motionMass===null?null:.5*motionMass*speed*speed;
 const fmt=(v,d=4)=>v===null?'Unavailable':v.toFixed(d);
 const section=(title,rows)=>'<div class="small" style="margin:12px 0 6px;color:#9fb5ff;font-weight:700;letter-spacing:.06em">'+title+'</div>'+rows.map(([a,b])=>'<div class="metric"><span>'+a+'</span><b>'+b+'</b></div>').join('');
 root.innerHTML=section('GEOMETRY',[
@@ -272,9 +272,11 @@ root.innerHTML=section('GEOMETRY',[
 ['Estimated fluid drag',drag.toFixed(3)+' N']
 ])+section('MOTION',[
 ['Linear speed',speed.toFixed(4)+' m/s'],
+['Simulation mass',motionMass===null?'Unavailable':motionMass.toFixed(2)+' kg'],
 ['Linear momentum',fmt(momentum)+' kg·m/s'],
 ['Kinetic energy',fmt(kineticEnergy)+' J'],
-['Angular speed',angularSpeed.toFixed(4)+' rad/s']
+['Angular speed',angularSpeed.toFixed(4)+' rad/s'],
+['Rest state',body?(sleeping?'Sleeping · velocities = 0':'Moving / settling'):'Simulation not started']
 ])+'<div class="small" style="margin-top:10px;line-height:1.5">Surface area and volume are calculated from the current mesh triangles, including indexed and non-indexed geometry. Volume, mass and weight are shown only when every mesh edge is shared by exactly two triangles and the signed mesh volume is nonzero. Inertia remains a bounding-box approximation. Self-intersections or inconsistent triangle orientation can still make a mesh volume unreliable.</div>';
 }
 function applyMaterial(key){if(!selected)return;selected.userData.material=key;selected.userData.density=materials[key].density;selected.material.color.set(materials[key].color);syncFields();calculate()}

@@ -49,7 +49,7 @@ const sun=new THREE.DirectionalLight(0xffffff,3);sun.position.set(7,12,5);sun.ca
 const grid=new THREE.GridHelper(40,40,0x52647e,0x2a3549);scene.add(grid);
 const axes=new THREE.AxesHelper(2);scene.add(axes);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x151d2a,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.025;floor.receiveShadow=true;scene.add(floor);
-const transform=new TransformControls(camera,renderer.domElement);scene.add(transform.getHelper());transform.addEventListener('dragging-changed',e=>orbit.enabled=!e.value);transform.addEventListener('objectChange',()=>{if(editing&&activeVertex>=0)updateEditedVertex();else{syncFields();calculate();if(editing)updateVertexHandles()}});
+const transform=new TransformControls(camera,renderer.domElement);scene.add(transform);transform.addEventListener('dragging-changed',e=>orbit.enabled=!e.value);transform.addEventListener('objectChange',()=>{if(editing&&activeVertex>=0)updateEditedVertex();else{syncFields();calculate();if(editing)updateVertexHandles()}});
 let objects=[],selected=null,mode='translate',counter=0,editing=false,sculpting=false,sculptPointer=null,vertexHandles=[],activeVertex=-1,vertexProxy=null;const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const vertexMaterial=new THREE.MeshBasicMaterial({color:0x70e8df,depthTest:false});
 function clearVertexHandles(){vertexHandles.forEach(h=>scene.remove(h));vertexHandles=[];activeVertex=-1;if(vertexProxy){scene.remove(vertexProxy);vertexProxy=null}}

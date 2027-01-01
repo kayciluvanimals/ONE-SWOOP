@@ -30,7 +30,7 @@ window.addEventListener('unhandledrejection', event => {
 <body>
 <div class="app">
 <header class="top"><div class="brand">✧ SHAPE A WORLD</div><div class="menu"><button id="addMenu">Add ▾</button><button id="duplicate">Duplicate</button><button id="delete">Delete</button></div><a href="creation-studio.html">← Creation Field</a></header>
-<nav class="toolbar"><button class="active" id="objectMode">Object</button><button id="editMode">Edit mesh</button><button id="sculptMode">Sculpt</button><button id="extrudeFace">Extrude face</button><button id="subdivideMesh">Subdivide</button><button id="insetFace">Inset face</button><button id="bevelEdge">Bevel edge</button><label class="hint">Bevel width <input id="bevelWidth" type="number" min="0.01" max="0.45" step="0.01" value="0.12" style="width:58px;vertical-align:middle"></label><label class="hint">Brush <input id="sculptRadius" type="range" min="0.15" max="2" step="0.05" value="0.65" style="width:76px;vertical-align:middle"></label><label class="hint">Strength <input id="sculptStrength" type="range" min="0.01" max="0.5" step="0.01" value="0.12" style="width:76px;vertical-align:middle"></label><button class="active" data-mode="translate">Move</button><button data-mode="rotate">Rotate</button><button data-mode="scale">Scale</button><span class="spacer"></span><button id="frameSelected">Frame selected</button><button id="resetView">Home view</button><span class="hint">Select · transform · inspect · create</span></nav>
+<nav class="toolbar"><button class="active" id="objectMode">Object</button><button id="editMode">Edit mesh</button><button id="sculptMode">Sculpt</button><button id="extrudeFace">Extrude face</button><button id="subdivideMesh">Subdivide</button><button id="insetFace">Inset face</button><button id="bevelEdge">Bevel edge</button><label class="hint">Bevel width <input id="bevelWidth" type="number" min="0.01" max="0.45" step="0.01" value="0.12" style="width:58px;vertical-align:middle"></label><label class="hint">Brush <input id="sculptRadius" type="range" min="0.15" max="2" step="0.05" value="0.65" style="width:76px;vertical-align:middle"></label><label class="hint">Strength <input id="sculptStrength" type="range" min="0.01" max="0.5" step="0.01" value="0.12" style="width:76px;vertical-align:middle"></label><button class="active" data-mode="translate">Move</button><button data-mode="rotate">Rotate</button><button data-mode="scale">Scale</button><span class="spacer"></span><button id="frameSelected">Frame selected</button><button id="resetView">Home view</button></nav>
 <div class="main">
 <aside class="tools" aria-label="Creation tools"><button title="Select" class="active" id="selectTool">↖</button><button title="Add box" id="addBox">▣</button><button title="Add sphere" id="addSphere">●</button><button title="Add cylinder" id="addCylinder">⬭</button><button title="Add cone" id="addCone">△</button><button title="Add torus" id="addTorus">◉</button><button title="Add plane" id="addPlane">▱</button></aside>
 <section class="viewport" id="viewport"><div class="overlay"><b>WORLD VIEWPORT</b><br>Orbit: drag · Zoom: pinch / wheel · Select: tap or click<br><span id="sceneReadout">Scene ready</span></div><div class="notice" id="notice"></div></section>
@@ -85,23 +85,23 @@ function bevelSelectedEdge(){
 if(!selected||!activeEdge||!edgeOverlay)return say('Select an edge in Edit mesh mode first');
 const width=Math.max(.01,Math.min(.45,Number($('#bevelWidth').value)||.12));
 const g=selected.geometry.toNonIndexed(),a=g.getAttribute('position');
-const key=v=>v.toArray().map(x=>Math.round(x*1e5)).join(',');
+const key=v=>v.toArray().map(x=>Math.round(x*1e4)).join(',');
 const edgeKeys=activeEdge.map(key),adjacent=[];
 for(let t=0;t<a.count/3;t++){
  const p=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(a,t*3+j));
  if(p.some(v=>key(v)===edgeKeys[0])&&p.some(v=>key(v)===edgeKeys[1]))adjacent.push(t);
 }
 g.dispose();
-if(adjacent.length<2)return say('This edge does not have two adjoining surfaces');
+if(adjacent.length<2)return say('This edge has fewer than two adjoining mesh triangles');
 const patches=[];
 for(const t of adjacent){
  const patch=facePatch(selected,t);
  if(!patch)continue;
- const same=patches.some(existing=>existing.indices.some(i=>patch.indices.includes(i)));
+ const same=patches.some(existing=>existing.indices.length===patch.indices.length&&existing.indices.every(i=>patch.indices.includes(i))||existing.indices.some(i=>patch.indices.includes(i)));
  if(!same)patches.push(patch);
 }
 if(patches.length===1)return say('That line is inside one flat face; select an outside edge');
-if(patches.length!==2)return say('Select an edge where exactly two surfaces meet');
+if(patches.length!==2)return say('Could not isolate the two surfaces at this edge. Try selecting the yellow edge again.');
 const patchIndices=new Set([...patches[0].indices,...patches[1].indices]);
 const edgeA=activeEdge[0].clone(),edgeB=activeEdge[1].clone();
 const edgeMid=edgeA.clone().add(edgeB).multiplyScalar(.5);

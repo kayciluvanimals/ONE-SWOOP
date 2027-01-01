@@ -193,7 +193,90 @@ function addObject(kind='box',name){counter++;const geo=makeGeometry(kind),mat=n
 function select(obj){selected=obj;transform.detach();clearVertexHandles();clearFaceHighlight();if(obj){if(editing)buildVertexHandles();else transform.attach(obj);transform.setMode(mode);$('#noSelection').hidden=true;$('#properties').hidden=false;syncFields()}else{$('#noSelection').hidden=false;$('#properties').hidden=true}renderOutliner();calculate()}
 function syncFields(){if(!selected)return;$('#objName').value=selected.name;$('#objType').value=selected.userData.kind;$('#objMaterial').value=selected.userData.material;$('#objColor').value='#'+selected.material.color.getHexString();$('#objDensity').value=selected.userData.density;['x','y','z'].forEach((a,i)=>$('#pos'+a.toUpperCase()).value=selected.position.getComponent(i).toFixed(2));['x','y','z'].forEach((a,i)=>$('#scale'+a.toUpperCase()).value=selected.scale.getComponent(i).toFixed(2));$('#objTemp').value=selected.userData.temperature;$('#objForce').value=selected.userData.force;$('#objSpeed').value=selected.userData.speed}
 function renderOutliner(){const root=$('#outliner');root.innerHTML='';$('#objectCount').textContent=objects.length+' objects';if(!objects.length){root.innerHTML='<div class="empty">World is empty. Add a shape to begin.</div>';return}objects.forEach((o,i)=>{const b=document.createElement('button');b.className='object-row'+(o===selected?' selected':'');b.innerHTML='<span>◇ '+o.name+'</span><span class="small">'+o.userData.kind+'</span>';b.onclick=()=>select(o);root.append(b)})}
-function calculate(){const root=$('#calculations');if(!selected){root.textContent='Choose an object to inspect its geometry and material calculations.';return}const geometry=selected.geometry;geometry.computeBoundingBox();const localSize=new THREE.Vector3();geometry.boundingBox.getSize(localSize);const sx=Math.abs(selected.scale.x),sy=Math.abs(selected.scale.y),sz=Math.abs(selected.scale.z),size=new THREE.Vector3(localSize.x*sx,localSize.y*sy,localSize.z*sz);let volume;if(geometry.type==='SphereGeometry'){const r=geometry.parameters.radius;volume=4/3*Math.PI*r*r*r*sx*sy*sz}else if(geometry.type==='CylinderGeometry'||geometry.type==='ConeGeometry'){const p=geometry.parameters;volume=Math.PI*(p.radiusTop*p.radiusTop+p.radiusTop*p.radiusBottom+p.radiusBottom*p.radiusBottom)/3*p.height*sx*sy*sz}else if(geometry.type==='TorusGeometry'){const p=geometry.parameters;volume=2*Math.PI*Math.PI*p.radius*p.tube*p.tube*sx*sy*sz}else{volume=Math.max(.000001,size.x*size.y*size.z)}const density=Number(selected.userData.density)||1,mass=volume*density,area=Math.max(.000001,size.x*size.z),stress=Number(selected.userData.force)/area,alpha=selected.userData.material==='aluminum'?23e-6:selected.userData.material==='steel'?12e-6:selected.userData.material==='titanium'?8.6e-6:17e-6,delta=size.x*alpha*(Number(selected.userData.temperature)-20),drag=.5*1.225*1.05*Number(selected.userData.speed)**2*area;const worldBounds=new THREE.Box3().setFromObject(selected),worldSize=new THREE.Vector3();worldBounds.getSize(worldSize);let surfaceArea=0;const pos=geometry.getAttribute('position');if(pos){const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();for(let i=0;i+2<pos.count;i+=3){a.fromBufferAttribute(pos,i).multiply(selected.scale);b.fromBufferAttribute(pos,i+1).multiply(selected.scale);c.fromBufferAttribute(pos,i+2).multiply(selected.scale);surfaceArea+=b.clone().sub(a).cross(c.clone().sub(a)).length()*.5}}const inertiaX=mass*(size.y*size.y+size.z*size.z)/12,inertiaY=mass*(size.x*size.x+size.z*size.z)/12,inertiaZ=mass*(size.x*size.x+size.y*size.y)/12,meanInertia=(inertiaX+inertiaY+inertiaZ)/3,radiusGyration=Math.sqrt(meanInertia/Math.max(mass,.000001));const body=physicsBodies.get(selected),velocity=body?body.velocity:new CANNON.Vec3(),angular=body?body.angularVelocity:new CANNON.Vec3(),speed=Math.sqrt(velocity.x**2+velocity.y**2+velocity.z**2),angularSpeed=Math.sqrt(angular.x**2+angular.y**2+angular.z**2),momentum=mass*speed,kineticEnergy=.5*mass*speed*speed;const section=(title,rows)=>'<div class="small" style="margin:12px 0 6px;color:#9fb5ff;font-weight:700;letter-spacing:.06em">'+title+'</div>'+rows.map(([a,b])=>'<div class="metric"><span>'+a+'</span><b>'+b+'</b></div>').join('');root.innerHTML=section('GEOMETRY',[['Bounding dimensions · local',size.x.toFixed(3)+' × '+size.y.toFixed(3)+' × '+size.z.toFixed(3)+' m'],['Bounding dimensions · world',worldSize.x.toFixed(3)+' × '+worldSize.y.toFixed(3)+' × '+worldSize.z.toFixed(3)+' m'],['Approx. surface area',surfaceArea.toFixed(4)+' m²'],['Approx. volume',volume.toFixed(4)+' m³']])+section('MASS & INERTIA',[['Approx. mass',mass.toFixed(2)+' kg'],['Weight at 9.80665 m/s²',(mass*9.80665).toFixed(2)+' N'],['Approx. moment of inertia · X',inertiaX.toFixed(4)+' kg·m²'],['Approx. moment of inertia · Y',inertiaY.toFixed(4)+' kg·m²'],['Approx. moment of inertia · Z',inertiaZ.toFixed(4)+' kg·m²'],['Approx. radius of gyration',radiusGyration.toFixed(4)+' m']])+section('MATERIAL & ENVIRONMENT',[['Nominal stress estimate',(stress/1e6).toFixed(4)+' MPa'],['Thermal length change estimate',(delta*1000).toFixed(4)+' mm'],['Estimated fluid drag',drag.toFixed(3)+' N']])+section('MOTION',[['Linear speed',speed.toFixed(4)+' m/s'],['Linear momentum',momentum.toFixed(4)+' kg·m/s'],['Kinetic energy',kineticEnergy.toFixed(4)+' J'],['Angular speed',angularSpeed.toFixed(4)+' rad/s']])+'<div class="small" style="margin-top:10px;line-height:1.5">Inertia values use a bounding-box approximation. Surface area is calculated from the current mesh triangles. Volume remains an approximation for arbitrary edited meshes. Motion values come from the active physics body; without one, they show zero.</div>'}
+function calculate(){
+const root=$('#calculations');
+if(!selected){root.textContent='Choose an object to inspect its geometry and material calculations.';return}
+const geometry=selected.geometry;
+geometry.computeBoundingBox();
+const localSize=new THREE.Vector3();
+geometry.boundingBox.getSize(localSize);
+const sx=Math.abs(selected.scale.x),sy=Math.abs(selected.scale.y),sz=Math.abs(selected.scale.z);
+const size=new THREE.Vector3(localSize.x*sx,localSize.y*sy,localSize.z*sz);
+const pos=geometry.getAttribute('position'),index=geometry.getIndex();
+let surfaceArea=0,signedVolume=0,triangleCount=0;
+const edgeCounts=new Map();
+const vertexKey=v=>[v.x,v.y,v.z].map(n=>Math.round(n*1e6)).join(',');
+const addEdge=(a,b)=>{
+const ka=vertexKey(a),kb=vertexKey(b);
+if(ka===kb)return;
+const key=ka<kb?ka+'|'+kb:kb+'|'+ka;
+edgeCounts.set(key,(edgeCounts.get(key)||0)+1);
+};
+if(pos){
+const triCount=index?index.count/3:pos.count/3;
+const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+for(let t=0;t<triCount;t++){
+const ia=index?index.getX(t*3):t*3,ib=index?index.getX(t*3+1):t*3+1,ic=index?index.getX(t*3+2):t*3+2;
+a.fromBufferAttribute(pos,ia).multiply(selected.scale);
+b.fromBufferAttribute(pos,ib).multiply(selected.scale);
+c.fromBufferAttribute(pos,ic).multiply(selected.scale);
+const ab=b.clone().sub(a),ac=c.clone().sub(a);
+const cross=ab.clone().cross(ac);
+const area=cross.length()*.5;
+if(area<=1e-12)continue;
+surfaceArea+=area;
+signedVolume+=a.dot(b.clone().cross(c))/6;
+triangleCount++;
+addEdge(a,b);addEdge(b,c);addEdge(c,a);
+}
+}
+const edgeValues=[...edgeCounts.values()];
+const closedMesh=edgeValues.length>0&&edgeValues.every(n=>n===2);
+const rawVolume=Math.abs(signedVolume);
+const volume=closedMesh&&rawVolume>1e-9?rawVolume:null;
+const density=Number(selected.userData.density)||1;
+const mass=volume===null?null:volume*density;
+const area=Math.max(.000001,size.x*size.z);
+const stress=Number(selected.userData.force)/area;
+const alpha=selected.userData.material==='aluminum'?23e-6:selected.userData.material==='steel'?12e-6:selected.userData.material==='titanium'?8.6e-6:17e-6;
+const delta=size.x*alpha*(Number(selected.userData.temperature)-20);
+const drag=.5*1.225*1.05*Number(selected.userData.speed)**2*area;
+const worldBounds=new THREE.Box3().setFromObject(selected),worldSize=new THREE.Vector3();
+worldBounds.getSize(worldSize);
+const inertiaX=mass===null?null:mass*(size.y*size.y+size.z*size.z)/12;
+const inertiaY=mass===null?null:mass*(size.x*size.x+size.z*size.z)/12;
+const inertiaZ=mass===null?null:mass*(size.x*size.x+size.y*size.y)/12;
+const meanInertia=mass===null?null:(inertiaX+inertiaY+inertiaZ)/3;
+const radiusGyration=mass===null?null:Math.sqrt(meanInertia/Math.max(mass,.000001));
+const body=physicsBodies.get(selected),velocity=body?body.velocity:new CANNON.Vec3(),angular=body?body.angularVelocity:new CANNON.Vec3();
+const speed=Math.sqrt(velocity.x**2+velocity.y**2+velocity.z**2),angularSpeed=Math.sqrt(angular.x**2+angular.y**2+angular.z**2);
+const momentum=mass===null?null:mass*speed,kineticEnergy=mass===null?null:.5*mass*speed*speed;
+const fmt=(v,d=4)=>v===null?'Unavailable':v.toFixed(d);
+const section=(title,rows)=>'<div class="small" style="margin:12px 0 6px;color:#9fb5ff;font-weight:700;letter-spacing:.06em">'+title+'</div>'+rows.map(([a,b])=>'<div class="metric"><span>'+a+'</span><b>'+b+'</b></div>').join('');
+root.innerHTML=section('GEOMETRY',[
+['Bounding dimensions · local',size.x.toFixed(3)+' × '+size.y.toFixed(3)+' × '+size.z.toFixed(3)+' m'],
+['Bounding dimensions · world',worldSize.x.toFixed(3)+' × '+worldSize.y.toFixed(3)+' × '+worldSize.z.toFixed(3)+' m'],
+['Mesh surface area',surfaceArea.toFixed(4)+' m²'],
+['Mesh volume',volume===null?'Unavailable · mesh is open or not a closed solid':volume.toFixed(4)+' m³'],
+['Triangle count',String(triangleCount)]
+])+section('MASS & INERTIA',[
+['Mesh mass',mass===null?'Unavailable · requires closed mesh':mass.toFixed(2)+' kg'],
+['Weight at 9.80665 m/s²',mass===null?'Unavailable':(mass*9.80665).toFixed(2)+' N'],
+['Approx. moment of inertia · X',fmt(inertiaX)+' kg·m²'],
+['Approx. moment of inertia · Y',fmt(inertiaY)+' kg·m²'],
+['Approx. moment of inertia · Z',fmt(inertiaZ)+' kg·m²'],
+['Approx. radius of gyration',fmt(radiusGyration)+' m']
+])+section('MATERIAL & ENVIRONMENT',[
+['Nominal stress estimate',(stress/1e6).toFixed(4)+' MPa'],
+['Thermal length change estimate',(delta*1000).toFixed(4)+' mm'],
+['Estimated fluid drag',drag.toFixed(3)+' N']
+])+section('MOTION',[
+['Linear speed',speed.toFixed(4)+' m/s'],
+['Linear momentum',fmt(momentum)+' kg·m/s'],
+['Kinetic energy',fmt(kineticEnergy)+' J'],
+['Angular speed',angularSpeed.toFixed(4)+' rad/s']
+])+'<div class="small" style="margin-top:10px;line-height:1.5">Surface area and volume are calculated from the current mesh triangles, including indexed and non-indexed geometry. Volume, mass and weight are shown only when every mesh edge is shared by exactly two triangles and the signed mesh volume is nonzero. Inertia remains a bounding-box approximation. Self-intersections or inconsistent triangle orientation can still make a mesh volume unreliable.</div>';
+}
 function applyMaterial(key){if(!selected)return;selected.userData.material=key;selected.userData.density=materials[key].density;selected.material.color.set(materials[key].color);syncFields();calculate()}
 function setMode(next){mode=next;transform.setMode(next);document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===next))}
 function pick(e){if(editing&&selectVertex(e))return;if(editing&&selectEdge(e))return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(objects,false);if(hits.length){const hit=hits[0];activeFaceIndex=hit.faceIndex;activeEdge=null;clearEdgeSelection();select(hit.object);if(editing){showSelectedFace(selected,hit);buildEdgeHandles();$('#status').textContent='FACE SELECTED · TRIANGLE '+activeFaceIndex+' · CHOOSE INSET OR EXTRUDE';say('Face selected · '+activeFaceIndex)}}else if(!editing&&!sculpting){activeFaceIndex=-1;select(null)}}

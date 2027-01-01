@@ -84,25 +84,22 @@ function insetFace(){if(!selected)return say('Select an object first');if(active
 function bevelSelectedEdge(){
 if(!selected||!activeEdge||!edgeOverlay)return say('Select an edge in Edit mesh mode first');
 const width=Math.max(.01,Math.min(.45,Number($('#bevelWidth').value)||.12));
-const g=selected.geometry.toNonIndexed(),a=g.getAttribute('position');
-const key=v=>v.toArray().map(x=>Math.round(x*1e4)).join(',');
+const source=selected.geometry.toNonIndexed(),a=source.getAttribute('position');
+const key=v=>v.toArray().map(x=>Math.round(x*1e5)).join(',');
 const edgeKeys=activeEdge.map(key),adjacent=[];
 for(let t=0;t<a.count/3;t++){
  const p=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(a,t*3+j));
  if(p.some(v=>key(v)===edgeKeys[0])&&p.some(v=>key(v)===edgeKeys[1]))adjacent.push(t);
 }
-g.dispose();
+source.dispose();
 if(adjacent.length<2)return say('This edge has fewer than two adjoining mesh triangles');
 const patches=[];
 for(const t of adjacent){
  const patch=facePatch(selected,t);
  if(!patch)continue;
- const same=patches.some(existing=>existing.indices.length===patch.indices.length&&existing.indices.every(i=>patch.indices.includes(i))||existing.indices.some(i=>patch.indices.includes(i)));
- if(!same)patches.push(patch);
+ if(!patches.some(x=>x.indices.some(i=>patch.indices.includes(i))))patches.push(patch);
 }
-if(patches.length===1)return say('That line is inside one flat face; select an outside edge');
-if(patches.length!==2)return say('Could not isolate the two surfaces at this edge. Try selecting the yellow edge again.');
-const patchIndices=new Set([...patches[0].indices,...patches[1].indices]);
+if(patches.length!==2)return say('Select an edge shared by exactly two flat faces');
 const edgeA=activeEdge[0].clone(),edgeB=activeEdge[1].clone();
 const edgeMid=edgeA.clone().add(edgeB).multiplyScalar(.5);
 const edgeDir=edgeB.clone().sub(edgeA).normalize();
@@ -110,8 +107,8 @@ let prepared;
 try{
  prepared=patches.map(p=>{
   const pts=p.points.map(v=>v.clone());
-  const center=pts.reduce((s,v)=>s.add(v),new THREE.Vector3()).multiplyScalar(1/pts.length);
-  const inward=center.sub(edgeMid);
+  const center=pts.reduce((sum,v)=>sum.add(v),new THREE.Vector3()).multiplyScalar(1/pts.length);
+  const inward=center.clone().sub(edgeMid);
   inward.addScaledVector(edgeDir,-inward.dot(edgeDir));
   inward.addScaledVector(p.normal,-inward.dot(p.normal));
   if(inward.length()<1e-6)throw new Error('Could not calculate face inset direction');
@@ -120,41 +117,67 @@ try{
   if(ia<0||ib<0)throw new Error('The selected edge is not on both face boundaries');
   const shiftedA=edgeA.clone().add(inward),shiftedB=edgeB.clone().add(inward);
   pts[ia]=shiftedA;pts[ib]=shiftedB;
-  return{points:pts,normal:p.normal.clone(),shiftedA,shiftedB};
+  return{points:pts,normal:p.normal.clone(),indices:p.indices,shiftedA,shiftedB};
  });
 }catch(error){return say(error.message||'Could not bevel this edge');}
+const endCuts=[];
+for(const [endpoint,cutA,cutB] of [[edgeA,prepared[0].shiftedA,prepared[1].shiftedA],[edgeB,prepared[0].shiftedB,prepared[1].shiftedB]]){
+ const incident=[];
+ const geo=selected.geometry.toNonIndexed(),attr=geo.getAttribute('position');
+ for(let t=0;t<attr.count/3;t++){
+  const tri=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(attr,t*3+j));
+  if(!tri.some(v=>key(v)===key(endpoint)))continue;
+  const patch=facePatch(selected,t);
+  if(!patch||patch.indices.some(i=>prepared[0].indices.includes(i))||patch.indices.some(i=>prepared[1].indices.includes(i)))continue;
+  if(!incident.some(x=>x.indices.some(i=>patch.indices.includes(i))))incident.push(patch);
+ }
+ geo.dispose();
+ for(const patch of incident){
+  const center=patch.points.reduce((sum,v)=>sum.add(v),new THREE.Vector3()).multiplyScalar(1/patch.points.length);
+  const cutNormal=cutB.clone().sub(cutA).cross(patch.normal).normalize();
+  if(cutNormal.length()<1e-6)continue;
+  if(center.clone().sub(cutA).dot(cutNormal)<0)cutNormal.negate();
+  const polygon=patch.points.map(v=>v.clone()),clipped=[];
+  for(let i=0;i<polygon.length;i++){
+   const current=polygon[i],next=polygon[(i+1)%polygon.length];
+   const dc=current.clone().sub(cutA).dot(cutNormal),dn=next.clone().sub(cutA).dot(cutNormal);
+   const insideC=dc>=-1e-6,insideN=dn>=-1e-6;
+   if(insideC)clipped.push(current);
+   if(insideC!==insideN){
+    const t=dc/(dc-dn);
+    clipped.push(current.clone().lerp(next,t));
+   }
+  }
+  if(clipped.length<3)continue;
+  endCuts.push({indices:patch.indices,points:clipped,normal:patch.normal.clone()});
+ }
+}
+const replaced=new Set([...prepared[0].indices,...prepared[1].indices]);
+for(const cut of endCuts)for(const i of cut.indices)replaced.add(i);
 const src=selected.geometry.toNonIndexed(),pos=src.getAttribute('position'),out=[];
 const tri=(x,y,z,n)=>{
- if(y.clone().sub(x).cross(z.clone().sub(x)).dot(n)<0)[y,z]=[z,y];
+ const cross=y.clone().sub(x).cross(z.clone().sub(x));
+ if(cross.dot(n)<0)[y,z]=[z,y];
  out.push(...x.toArray(),...y.toArray(),...z.toArray());
 };
 for(let t=0;t<pos.count/3;t++){
- if(patchIndices.has(t))continue;
- const x=new THREE.Vector3().fromBufferAttribute(pos,t*3);
- const y=new THREE.Vector3().fromBufferAttribute(pos,t*3+1);
- const z=new THREE.Vector3().fromBufferAttribute(pos,t*3+2);
+ if(replaced.has(t))continue;
+ const x=new THREE.Vector3().fromBufferAttribute(pos,t*3),y=new THREE.Vector3().fromBufferAttribute(pos,t*3+1),z=new THREE.Vector3().fromBufferAttribute(pos,t*3+2);
  tri(x,y,z,y.clone().sub(x).cross(z.clone().sub(x)).normalize());
 }
 src.dispose();
 for(const p of prepared)for(let i=1;i<p.points.length-1;i++)tri(p.points[0],p.points[i],p.points[i+1],p.normal);
+for(const cut of endCuts)for(let i=1;i<cut.points.length-1;i++)tri(cut.points[0],cut.points[i],cut.points[i+1],cut.normal);
 const p=prepared[0],q=prepared[1],bevelNormal=p.normal.clone().add(q.normal).normalize();
 tri(p.shiftedA,p.shiftedB,q.shiftedB,bevelNormal);
 tri(p.shiftedA,q.shiftedB,q.shiftedA,bevelNormal);
-const bounds=selected.geometry.boundingBox||selected.geometry.computeBoundingBox();
-const meshCenter=bounds.getCenter(new THREE.Vector3());
-const capNormalA=edgeA.clone().sub(meshCenter);
-const capNormalB=edgeB.clone().sub(meshCenter);
-capNormalA.addScaledVector(edgeDir,-capNormalA.dot(edgeDir)).normalize();
-capNormalB.addScaledVector(edgeDir,-capNormalB.dot(edgeDir)).normalize();
-tri(edgeA,p.shiftedA,q.shiftedA,capNormalA);
-tri(edgeB,q.shiftedB,p.shiftedB,capNormalB);
 const next=new THREE.BufferGeometry();
 next.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
 next.computeVertexNormals();
 refreshMesh(next);
 activeEdge=null;
 $('#status').textContent='EDGE BEVELED';
-say('Selected edge beveled with closed corner caps');
+say('Bevel cut through adjoining corner faces');
 }
 function extrudeFace(){if(!selected)return say('Select an object first');if(activeFaceIndex<0)return say('Click a face in Edit mesh mode first');const patch=facePatch(selected,activeFaceIndex);if(!patch)return say('That face could not be found; tap it again');const g=selected.geometry.toNonIndexed(),a=g.getAttribute('position'),p=patch.points.map(v=>v.clone()),normal=patch.normal,distance=.45,top=p.map(v=>v.clone().addScaledVector(normal,distance)),out=[],skip=new Set(patch.indices);for(let t=0;t<a.count/3;t++){if(skip.has(t))continue;for(let j=0;j<3;j++)out.push(a.getX(t*3+j),a.getY(t*3+j),a.getZ(t*3+j))}const topFaceIndex=out.length/9,tri=(x,y,z)=>[x,y,z].forEach(v=>out.push(v.x,v.y,v.z));for(let i=1;i<top.length-1;i++)tri(top[0],top[i],top[i+1]);for(let i=0;i<p.length;i++){const j=(i+1)%p.length;tri(p[i],p[j],top[j]);tri(p[i],top[j],top[i])}g.dispose();const next=new THREE.BufferGeometry();next.setAttribute('position',new THREE.Float32BufferAttribute(out,3));refreshMesh(next);activeFaceIndex=topFaceIndex;say('Entire face extruded with connected side walls')}
 

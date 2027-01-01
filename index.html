@@ -89,6 +89,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.s
 /* Keep the intelligence engines and their saved logic, but remove their two summary panels from the homepage. */
 #field-intelligence-core,#one-swoop-unified{display:none!important}
 
+
+/* Keep the shared workspace map and controls in the page, but remove the right-hand Live Workspace panel from view. */
+.layout{grid-template-columns:minmax(0,1fr)}
+.layout>.aside{display:none!important}
 </style>
 </head>
 <body><div class="shell">

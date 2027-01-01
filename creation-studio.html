@@ -17,6 +17,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.s
 
 /* Hide the dynamically generated intelligence summary while its context engine remains loaded. */
 #field-intelligence-core{display:none!important;visibility:hidden!important}
+
+/* The shared creation context stays in the workspace data, but its right-hand panel is not displayed. */
+.layout{grid-template-columns:minmax(0,1fr)}
+.layout>.aside{display:none!important}
 </style>
 </head>
 <body><div class="shell">

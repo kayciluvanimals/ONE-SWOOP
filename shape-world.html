@@ -140,8 +140,14 @@ for(const p of prepared)for(let i=1;i<p.points.length-1;i++)tri(p.points[0],p.po
 const p=prepared[0],q=prepared[1],bevelNormal=p.normal.clone().add(q.normal).normalize();
 tri(p.shiftedA,p.shiftedB,q.shiftedB,bevelNormal);
 tri(p.shiftedA,q.shiftedB,q.shiftedA,bevelNormal);
-tri(edgeA,p.shiftedA,q.shiftedA,edgeDir.clone().negate());
-tri(edgeB,q.shiftedB,p.shiftedB,edgeDir);
+const bounds=selected.geometry.boundingBox||selected.geometry.computeBoundingBox();
+const meshCenter=bounds.getCenter(new THREE.Vector3());
+const capNormalA=edgeA.clone().sub(meshCenter);
+const capNormalB=edgeB.clone().sub(meshCenter);
+capNormalA.addScaledVector(edgeDir,-capNormalA.dot(edgeDir)).normalize();
+capNormalB.addScaledVector(edgeDir,-capNormalB.dot(edgeDir)).normalize();
+tri(edgeA,p.shiftedA,q.shiftedA,capNormalA);
+tri(edgeB,q.shiftedB,p.shiftedB,capNormalB);
 const next=new THREE.BufferGeometry();
 next.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
 next.computeVertexNormals();

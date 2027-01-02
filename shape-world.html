@@ -314,7 +314,7 @@ body.addShape(new CANNON.Cylinder(radius,radius,Math.max(.05,sy),16),center);
 addSphere(radius,0,halfLength,0);addSphere(radius,0,-halfLength,0);
 return 'capsule approximation'
 }
-if(kind==='torus||kind==='ring'){
+if(kind==='torus'||kind==='ring'){
 const major=kind==='torus'?.75:.575,tube=kind==='torus'?.24:.12;
 const count=kind==='torus'?32:28;
 for(let i=0;i<count;i++){const a=i/count*Math.PI*2;addSphere(tube*Math.max(sx,sy,sz),major*sx*Math.cos(a),0,major*sz*Math.sin(a))}
